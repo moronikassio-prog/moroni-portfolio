@@ -43,7 +43,7 @@ interface ChatMessage {
   content: string;
 }
 
-const AVATAR_SRC = "/moroni-avatar.jpg";
+const AVATAR_SRC = "/moroni-avatar.jpeg";
 const CV_PDF_SRC = "/cv-moroni-silva.pdf";
 const LINKEDIN_URL = "https://www.linkedin.com/in/silva-moroni";
 const GITHUB_PROFILE_URL = "https://github.com/moronikassio-prog";
