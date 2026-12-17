@@ -147,7 +147,7 @@ const TRANSLATIONS: Record<
     cvModalDownload: string;
     cvTabPdf: string;
     cvTabSummary: string;
-    cvPdfMissingHint: string;
+    cvPdfHint: string;
     footerText: string;
   }
 > = {
@@ -170,12 +170,12 @@ const TRANSLATIONS: Record<
     aboutEyebrow: "Perfil & Trayectoria",
     aboutTitle: "Acerca de mí",
     aboutIntro:
-      "Analista de soporte técnico y operaciones con 2 años en Cognizant gestionando incidencias bilingües (ES/PT), mejorando bases de conocimiento y construyendo dashboards y automatizaciones que redujeron en 35% el tiempo de adaptación de analistas. Experiencia previa procesando más de 1.000 facturas aduaneras en 4 días y optimizando flujos operativos en Latinoamérica.",
+      "Analista de soporte técnico y operaciones con 2 años en Cognizant gestionando incidencias bilingües (ES/PT/EN), mejorando bases de conocimiento y construyendo dashboards y automatizaciones que redujeron en 35% el tiempo de adaptación de analistas. Actualmente buscando nuevas oportunidades, con escucha atenta a cada oferta o problema por resolver y guiado por valores de obediencia, respeto, honestidad, amabilidad, paciencia y sinceridad.",
     aboutBlocks: [
       {
-        label: "Educación actual",
+        label: "Educación y Proyección Académica",
         value:
-          "Bachelor's of Information Technology en BYU-Pathway Worldwide / Ensign College (2026 – Presente). Certificaciones en Udemy (Salesforce Administrator, IT Support Bootcamp, Intro to AI Agents & Agentic AI, Excel + AI, AI + ChatGPT), ETE Cícero Dias y EnNET.",
+          "Estudió en una escuela técnica de ensino avanzado ETE Cícero Dias en Recife, Pernambuco, Brasil. Actualmente cursa el Bachelor's of Information Technology en BYU-Pathway Worldwide / Ensign College, con cursos en Udemy (Salesforce Administrator, IT Support Bootcamp, Intro to AI Agents & Agentic AI, Excel + AI, AI + ChatGPT) y EnNET. A futuro proyecta cursar un MBA y luego un PhD.",
       },
       {
         label: "Soporte, Sistemas & Automatización",
@@ -188,9 +188,9 @@ const TRANSLATIONS: Record<
           "Cognizant (Programmer Analyst – Help Desk Agent, +18% satisfacción de clientes, -35% ramp-up), SETA (1.000+ facturas aduaneras en 4 días, +15% eficiencia en tickets), Só Motor Brazil y liderazgo de equipos de hasta 50 personas con mejoras de KPIs del +20%.",
       },
       {
-        label: "Idiomas y Proyección",
+        label: "Vida Personal, Valores y Disponibilidad",
         value:
-          "Portugués y Español fluidos, Inglés intermedio. Enfocado en aportar mejora de procesos, soporte técnico y sistemas; a futuro proyecta cursar un MBA y posteriormente un PhD.",
+          "Portugués y Español fluidos, Inglés intermedio. Casado hace poco más de un año y muy feliz junto a su esposa y familia; forma parte de La iglesia de Jesucristo de los santos de los ultimos dias. Fuera de la pantalla disfruta leer, descubrir o crear tecnologías, buscar nuevas ideas para el trabajo y la vida, jugar fútbol, andar en bici y hacer deporte. Abierto a escuchar ofertas y oportunidades.",
       },
     ],
     btnMoreExperience: "Ver experiencia detallada",
@@ -254,10 +254,10 @@ const TRANSLATIONS: Record<
         location: "Buenos Aires, Argentina",
       },
       {
-        title: "Multimedia Technician",
+        title: "Multimedia Technician (Escuela técnica de ensino avanzado)",
         institution: "ETE Cícero Dias",
         period: "2017 – 2020",
-        location: "Pernambuco, Brasil",
+        location: "Recife, Pernambuco, Brasil",
       },
       {
         title: "IT and Technical Support Professional",
@@ -424,33 +424,33 @@ const TRANSLATIONS: Record<
         stack: ["Shopify", "Customs Ops", "Workflows"],
         githubUrl: GITHUB_PROFILE_URL,
         highlights: [
-          "Evitó cargos por importación y ahorró meses de costos adicionais.",
+          "Evitó cargos por importación y ahorró meses de costos adicionales.",
           "Coordinó tareas del equipo para mayor orden operativo.",
         ],
       },
     ],
-    chatEyebrow: "Asistente Contextual del CV",
-    chatTitle: "Pregunta lo que quieras sobre mi CV",
+    chatEyebrow: "Asistente Inteligente del CV",
+    chatTitle: "Pregunta lo que quieras sobre mí y mi CV",
     chatSubtitle:
-      "Responde de forma directa a preguntas específicas sobre estudios (como MBA o PhD), experiencia, habilidades, idiomas o proyectos.",
+      "Responde de forma específica a preguntas de reclutadores sobre secundaria, MBA/PhD, valores, hobbies, familia, disponibilidad, experiencia o proyectos.",
     chatGreeting:
-      "¡Hola! Soy el asistente de Moroni Silva. Pregúntame algo específico —por ejemplo si tiene MBA o PhD, su experiencia en Cognizant o SETA, sus habilidades o sus proyectos en Python/Flask.",
-    chatPlaceholder: "Haz una pregunta concreta (ej: ¿Tiene MBA?, ¿Qué hizo en Cognizant?, ¿Qué sabe de Python?)...",
+      "¡Hola! Soy el asistente de Moroni Silva. Puedes preguntarme cosas concretas: dónde estudió la secundaria, si tiene MBA o PhD, sus valores y forma de trabajar, sus hobbies, su familia, su disponibilidad o su experiencia.",
+    chatPlaceholder: "Escribe una pregunta (ej: ¿Dónde estudió la secundaria?, ¿Cuáles son sus valores?, ¿Sus hobbies?)...",
     chatSend: "Preguntar",
-    chatThinking: "Analizando tu pregunta contra el CV de Moroni...",
+    chatThinking: "Analizando tu pregunta y buscando la respuesta más precisa...",
     suggestedQuestions: [
+      "¿Dónde estudió la secundaria?",
       "¿Tiene MBA o PhD?",
-      "¿Qué logros tuvo en Cognizant y SETA?",
-      "¿Qué proyectos de Python y Flask tiene?",
-      "¿Qué idiomas habla y qué habilidades técnicas tiene?",
+      "¿Cuáles son sus valores y estilo de trabajo?",
+      "¿Cuáles son sus hobbies y cómo es su vida personal?",
+      "¿Está disponible para nuevas ofertas?",
     ],
     cvModalTitle: "CV Embebido — Moroni Silva",
     cvModalClose: "Cerrar ✕",
     cvModalDownload: "Abrir / Imprimir PDF",
     cvTabPdf: "Visor PDF",
     cvTabSummary: "Resumen estructurado",
-    cvPdfMissingHint:
-      "Guarda tu archivo en public/cv-moroni-silva.pdf para que cargue el PDF directo aquí; mientras tanto puedes ver la pestaña 'Resumen estructurado'.",
+    cvPdfHint: "Visualizando tu archivo PDF desde /cv-moroni-silva.pdf.",
     footerText: "Moroni Silva • Technical Support Engineer & System Administrator",
   },
   en: {
@@ -472,12 +472,12 @@ const TRANSLATIONS: Record<
     aboutEyebrow: "Profile & Background",
     aboutTitle: "About me",
     aboutIntro:
-      "Operations and technical support analyst with 2 years at Cognizant managing bilingual incidents (PT/ES), improving knowledge base documentation, and building dashboards and automations that cut analyst ramp-up time by 35%. Prior experience processing 1,000+ customs invoices in 4 days and streamlining workflows across Latin America.",
+      "Operations and technical support analyst with 2 years at Cognizant handling bilingual incidents (PT/ES), improving knowledge base documentation, and building dashboards and automations that cut analyst ramp-up time by 35%. Actively open to new opportunities, listening carefully to every role or problem to solve, and guided by obedience, respect, honesty, kindness, patience, and sincerity.",
     aboutBlocks: [
       {
-        label: "Current Education",
+        label: "Education & Academic Roadmap",
         value:
-          "Bachelor's of Information Technology at BYU-Pathway Worldwide / Ensign College (2026 – Present). Udemy courses (Salesforce Administrator, IT Support Bootcamp, Intro to AI Agents & Agentic AI, Excel + AI, AI + ChatGPT), ETE Cícero Dias, and EnNET.",
+          "Attended the ETE Cícero Dias technical high school (ensino avançado) in Recife, Pernambuco, Brazil. Currently pursuing a Bachelor's of Information Technology at BYU-Pathway Worldwide / Ensign College, with Udemy courses (Salesforce Administrator, IT Support Bootcamp, Intro to AI Agents & Agentic AI, Excel + AI, AI + ChatGPT) and EnNET. Future goal: pursue an MBA and then a PhD.",
       },
       {
         label: "Support, Systems & Automation",
@@ -490,9 +490,9 @@ const TRANSLATIONS: Record<
           "Cognizant (Programmer Analyst – Help Desk Agent, +18% customer satisfaction, -35% ramp-up), SETA (1,000+ customs invoices in 4 days, +15% ticket efficiency), Só Motor Brazil, and leading teams up to 50 members with +20% performance gains.",
       },
       {
-        label: "Languages & Future Goals",
+        label: "Personal Life, Values & Availability",
         value:
-          "Fluent Portuguese and Spanish, intermediate English. Focused on process improvement, technical support, and systems; plans to pursue an MBA in the future and then a PhD.",
+          "Fluent Portuguese and Spanish, intermediate English. Happily married for a little over a year, values time with his wife and family, and is part of The Church of Jesus Christ of Latter-day Saints. Outside screen time, he loves reading, discovering or building new technologies, bringing fresh ideas to work and life, playing soccer, riding a bike, and sports. Always glad to hear about roles and opportunities.",
       },
     ],
     btnMoreExperience: "View detailed experience",
@@ -556,10 +556,10 @@ const TRANSLATIONS: Record<
         location: "Buenos Aires, Argentina",
       },
       {
-        title: "Multimedia Technician",
+        title: "Multimedia Technician (Technical High School / Ensino Avançado)",
         institution: "ETE Cícero Dias",
         period: "2017 – 2020",
-        location: "Pernambuco, Brazil",
+        location: "Recife, Pernambuco, Brazil",
       },
       {
         title: "IT and Technical Support Professional",
@@ -731,28 +731,28 @@ const TRANSLATIONS: Record<
         ],
       },
     ],
-    chatEyebrow: "Contextual CV Assistant",
-    chatTitle: "Ask anything about my CV",
+    chatEyebrow: "Smart CV Assistant",
+    chatTitle: "Ask anything about me and my CV",
     chatSubtitle:
-      "Gives targeted answers to specific questions about education (such as MBA or PhD), experience, skills, languages, or projects.",
+      "Gives targeted answers to recruiter questions about high school, MBA/PhD, values, hobbies, family, availability, experience, or projects.",
     chatGreeting:
-      "Hi! I'm Moroni Silva's CV assistant. Ask a specific question —for example whether he has an MBA or PhD, his work at Cognizant or SETA, his skills, or his Python/Flask projects.",
-    chatPlaceholder: "Ask a specific question (e.g., Does he have an MBA?, What did he do at Cognizant?)...",
+      "Hi! I'm Moroni Silva's CV assistant. Ask specific questions —where he went to high school, whether he has an MBA or PhD, his values and work style, his hobbies, his family, availability, or experience.",
+    chatPlaceholder: "Ask a specific question (e.g., Where did he go to high school?, What are his values?)...",
     chatSend: "Ask",
-    chatThinking: "Matching your question against Moroni's CV...",
+    chatThinking: "Analyzing your question and finding the best answer...",
     suggestedQuestions: [
+      "Where did Moroni go to high school?",
       "Does Moroni have an MBA or PhD?",
-      "What did he achieve at Cognizant and SETA?",
-      "What Python and Flask projects does he have?",
-      "What languages does he speak and what are his tech skills?",
+      "What are his values and work style?",
+      "What are his hobbies and personal background?",
+      "Is he open to new job offers?",
     ],
     cvModalTitle: "Embedded CV — Moroni Silva",
     cvModalClose: "Close ✕",
     cvModalDownload: "Open / Print PDF",
     cvTabPdf: "PDF Viewer",
     cvTabSummary: "Structured Summary",
-    cvPdfMissingHint:
-      "Place your PDF at public/cv-moroni-silva.pdf to load the embedded PDF directly here; you can also switch to 'Structured Summary'.",
+    cvPdfHint: "Displaying your PDF from /cv-moroni-silva.pdf.",
     footerText: "Moroni Silva • Technical Support Engineer & System Administrator",
   },
   pt: {
@@ -774,12 +774,12 @@ const TRANSLATIONS: Record<
     aboutEyebrow: "Perfil & Trajetória",
     aboutTitle: "Sobre mim",
     aboutIntro:
-      "Analista de suporte técnico e operações com 2 anos na Cognizant atuando com incidentes bilíngues (PT/ES), aprimorando base de conhecimento e criando dashboards e automações que reduziram o ramp-up de analistas em 35%. Experiência prévia processando 1.000+ faturas aduaneiras em 4 dias e otimizando fluxos na América Latina.",
+      "Analista de suporte técnico e operações com 2 anos na Cognizant atuando com incidentes bilíngues (PT/ES), aprimorando base de conhecimento e criando dashboards e automações que reduziram o ramp-up de analistas em 35%. Atualmente buscando novas oportunidades, com escuta atenta a cada oferta ou problema a resolver e pautado em obediência, respeito, honestidade, amabilidade, paciência e sinceridade.",
     aboutBlocks: [
       {
-        label: "Educação atual",
+        label: "Educação e Futuro Acadêmico",
         value:
-          "Bachelor's of Information Technology na BYU-Pathway Worldwide / Ensign College (2026 – Atual). Cursos na Udemy (Salesforce Administrator, IT Support Bootcamp, Intro to AI Agents & Agentic AI, Excel + AI, AI + ChatGPT), ETE Cícero Dias e EnNET.",
+          "Estudou na escola técnica de ensino avançado ETE Cícero Dias em Recife, Pernambuco, Brasil. Cursa o Bachelor's of Information Technology na BYU-Pathway Worldwide / Ensign College, com cursos na Udemy (Salesforce Administrator, IT Support Bootcamp, Intro to AI Agents & Agentic AI, Excel + AI, AI + ChatGPT) e EnNET. No futuro pretende cursar um MBA e depois um PhD.",
       },
       {
         label: "Suporte, Sistemas & Automação",
@@ -792,9 +792,9 @@ const TRANSLATIONS: Record<
           "Cognizant (Programmer Analyst – Help Desk Agent, +18% satisfação de clientes, -35% ramp-up), SETA (1.000+ faturas aduaneiras em 4 dias, +15% eficiência em tickets), Só Motor Brazil e liderança de equipes de até 50 pessoas (+20% em desempenho).",
       },
       {
-        label: "Idiomas e Futuro Acadêmico",
+        label: "Vida Pessoal, Valores e Disponibilidade",
         value:
-          "Português e Espanhol fluentes, Inglês intermediário. Foco em melhoria de processos, suporte técnico e sistemas; no futuro pretende cursar um MBA e depois um PhD.",
+          "Português e Espanhol fluentes, Inglês intermediário. Casado há pouco mais de um ano e muito feliz ao lado da esposa e da família; faz parte de A Igreja de Jesus Cristo dos Santos dos Últimos Dias. Fora da tela gosta de ler, descobrir ou criar tecnologias, buscar novas ideias para o trabalho e a vida, jogar futebol, andar de bicicleta e praticar esportes. Sempre aberto a ouvir ofertas e oportunidades.",
       },
     ],
     btnMoreExperience: "Ver experiência detalhada",
@@ -858,10 +858,10 @@ const TRANSLATIONS: Record<
         location: "Buenos Aires, Argentina",
       },
       {
-        title: "Multimedia Technician",
+        title: "Multimedia Technician (Escola técnica de ensino avançado)",
         institution: "ETE Cícero Dias",
         period: "2017 – 2020",
-        location: "Pernambuco, Brasil",
+        location: "Recife, Pernambuco, Brasil",
       },
       {
         title: "IT and Technical Support Professional",
@@ -1033,28 +1033,28 @@ const TRANSLATIONS: Record<
         ],
       },
     ],
-    chatEyebrow: "Assistente Contextual del CV",
-    chatTitle: "Pergunte o que quiser sobre meu CV",
+    chatEyebrow: "Assistente Inteligente do CV",
+    chatTitle: "Pergunte o que quiser sobre mim e meu CV",
     chatSubtitle:
-      "Responde de forma direta a perguntas específicas sobre estudos (como MBA ou PhD), experiência, habilidades, idiomas ou projetos.",
+      "Responde de forma direta a perguntas de recrutadores sobre ensino médio, MBA/PhD, valores, hobbies, família, disponibilidade, experiência ou projetos.",
     chatGreeting:
-      "Olá! Sou o assistente de Moroni Silva. Faça uma pergunta específica —por exemplo se tem MBA ou PhD, sua atuação na Cognizant ou SETA, habilidades ou projetos em Python/Flask.",
-    chatPlaceholder: "Faça uma pergunta concreta (ex: Tem MBA?, O que fez na Cognizant?, O que sabe de Python?)...",
+      "Olá! Sou o assistente de Moroni Silva. Faça perguntas específicas —onde estudou o ensino médio, se tem MBA ou PhD, seus valores e estilo de trabalho, hobbies, família, disponibilidade ou experiência.",
+    chatPlaceholder: "Faça uma pergunta (ex: Onde estudou o ensino médio?, Quais são seus valores?, Hobbies?)...",
     chatSend: "Perguntar",
-    chatThinking: "Analisando sua pergunta no CV de Moroni...",
+    chatThinking: "Analisando sua pergunta e montando a resposta...",
     suggestedQuestions: [
+      "Onde Moroni estudou o ensino médio?",
       "Moroni tem MBA ou PhD?",
-      "Quais foram seus resultados na Cognizant e na SETA?",
-      "Quais projetos de Python e Flask ele tem?",
-      "Quais idiomas ele fala e quais são suas habilidades técnicas?",
+      "Quais são seus valores e jeito de trabalhar?",
+      "Quais são seus hobbies e sua vida pessoal?",
+      "Ele está aberto a novas ofertas?",
     ],
     cvModalTitle: "CV Embutido — Moroni Silva",
     cvModalClose: "Fechar ✕",
     cvModalDownload: "Abrir / Imprimir PDF",
     cvTabPdf: "Visor PDF",
     cvTabSummary: "Resumo estruturado",
-    cvPdfMissingHint:
-      "Coloque seu PDF em public/cv-moroni-silva.pdf para carregar o PDF direto aqui; enquanto isso você pode usar a aba 'Resumo estruturado'.",
+    cvPdfHint: "Exibindo seu arquivo PDF a partir de /cv-moroni-silva.pdf.",
     footerText: "Moroni Silva • Technical Support Engineer & System Administrator",
   },
 };
@@ -1062,6 +1062,31 @@ const TRANSLATIONS: Record<
 function generateSmartCvAnswer(rawQuestion: string, lang: Lang): string {
   const q = rawQuestion.toLowerCase().trim();
 
+  // 1. Secundaria / enseñanza media / colegio técnico / ETE Cícero Dias
+  const asksHighSchool =
+    q.includes("secundar") ||
+    q.includes("ensino m") ||
+    q.includes("high school") ||
+    q.includes("colegio") ||
+    q.includes("colégio") ||
+    q.includes("escola t") ||
+    q.includes("ete ") ||
+    q.includes("cícero") ||
+    q.includes("cicero") ||
+    q.includes("recife") ||
+    q.includes("pernambuco");
+
+  if (asksHighSchool) {
+    if (lang === "en") {
+      return "He studied at the ETE Cícero Dias technical high school (ensino avançado) in Recife, Pernambuco, Brazil.";
+    }
+    if (lang === "pt") {
+      return "Ele estudou na escola técnica de ensino avançado ETE Cícero Dias em Recife, Pernambuco, Brasil.";
+    }
+    return "Estudió en una escuela técnica de ensino avanzado ETE Cícero Dias en Recife, Pernambuco, Brasil.";
+  }
+
+  // 2. MBA, PhD o posgrado
   const asksMbaOrPhd =
     q.includes("mba") ||
     q.includes("phd") ||
@@ -1081,6 +1106,126 @@ function generateSmartCvAnswer(rawQuestion: string, lang: Lang): string {
     return "Aún no: Moroni está cursando su Bachelor's of Information Technology en BYU-Pathway Worldwide / Ensign College. Sin embargo, a futuro proyecta cursar un MBA y luego un PhD.";
   }
 
+  // 3. Valores, principios, ética y estilo de trabajo
+  const asksValuesOrWorkStyle =
+    q.includes("valor") ||
+    q.includes("value") ||
+    q.includes("estándar") ||
+    q.includes("estandard") ||
+    q.includes("standard") ||
+    q.includes("obedien") ||
+    q.includes("respet") ||
+    q.includes("respect") ||
+    q.includes("honest") ||
+    q.includes("amabil") ||
+    q.includes("kind") ||
+    q.includes("pacien") ||
+    q.includes("sincer") ||
+    q.includes("estilo de trabaj") ||
+    q.includes("work style") ||
+    q.includes("jeito de trabalh") ||
+    q.includes("como trabaj") ||
+    q.includes("how does he work");
+
+  if (asksValuesOrWorkStyle) {
+    if (lang === "en") {
+      return "Moroni is guided by strong values and high standards rooted in obedience, respect, honesty, kindness, patience, and sincerity. In his work, he listens carefully to every offer, opportunity, and problem to solve, and loves bringing fresh ideas to improve daily workflows.";
+    }
+    if (lang === "pt") {
+      return "Moroni é guiado por valores e altos padrões baseados em obediência, respeito, honestidade, amabilidade, paciência e sinceridade. No trabalho, gosta de ouvir com atenção e detalhes cada oferta, oportunidade ou problema a resolver, buscando sempre novas ideias para aplicar.";
+    }
+    return "Moroni se guía por altos estándares y valores basados en la obediencia, el respeto, la honestidad, la amabilidad, la paciencia y la sinceridad. En su trabajo le encanta escuchar con atención y detalle cada oferta, oportunidad o problema por resolver, y buscar nuevas ideas para implementar.";
+  }
+
+  // 4. Hobbies, deportes, lectura, crear/descubrir tecnología
+  const asksHobbiesOrInterests =
+    q.includes("hobbi") ||
+    q.includes("pasatiemp") ||
+    q.includes("leer") ||
+    q.includes("read") ||
+    q.includes("ler") ||
+    q.includes("fútbol") ||
+    q.includes("futbol") ||
+    q.includes("soccer") ||
+    q.includes("futebol") ||
+    q.includes("bici") ||
+    q.includes("bike") ||
+    q.includes("bicicleta") ||
+    q.includes("deporte") ||
+    q.includes("sport") ||
+    q.includes("esporte") ||
+    q.includes("silla") ||
+    q.includes("chair") ||
+    q.includes("cadeira") ||
+    q.includes("idea") ||
+    q.includes("descubr") ||
+    q.includes("crear") ||
+    q.includes("create");
+
+  if (asksHobbiesOrInterests) {
+    if (lang === "en") {
+      return "To step away from the desk chair, Moroni enjoys playing soccer, riding a bike, and other sports. He also loves reading, discovering or creating new technologies, and exploring fresh ideas to apply in both work and everyday life.";
+    }
+    if (lang === "pt") {
+      return "Para sair um pouco da cadeira, Moroni gosta de jogar futebol, andar de bicicleta e praticar outros esportes. Também ama ler, descobrir ou criar novas tecnologias e buscar novas ideias para aplicar no trabalho e na vida.";
+    }
+    return "Para salir un poco de la silla, a Moroni le encanta jugar fútbol, andar en bici y hacer otros deportes. También disfruta mucho leer, descubrir o crear nuevas tecnologías y buscar nuevas ideas para implementar en el trabajo y en la vida.";
+  }
+
+  // 5. Familia, esposa, matrimonio, iglesia / comunidad religiosa
+  const asksFamilyOrFaith =
+    q.includes("familia") ||
+    q.includes("family") ||
+    q.includes("esposa") ||
+    q.includes("wife") ||
+    q.includes("casad") ||
+    q.includes("married") ||
+    q.includes("iglesia") ||
+    q.includes("church") ||
+    q.includes("igreja") ||
+    q.includes("religi") ||
+    q.includes("santos de los últimos") ||
+    q.includes("santos dos últimos") ||
+    q.includes("latter-day");
+
+  if (asksFamilyOrFaith) {
+    if (lang === "en") {
+      return "Moroni loves spending time with his family, especially his wife — they have been happily married for a little over a year. He is also part of The Church of Jesus Christ of Latter-day Saints.";
+    }
+    if (lang === "pt") {
+      return "Moroni ama passar tempo com a família, em especial com sua esposa — eles são casados há pouco mais de um ano e muito felizes. Ele também faz parte de A Igreja de Jesus Cristo dos Santos dos Últimos Dias.";
+    }
+    return "A Moroni le encanta pasar tiempo con su familia, en especial con su esposa —llevan un poco más de un año de casados y son muy felices—. También forma parte de La iglesia de Jesucristo de los santos de los ultimos dias.";
+  }
+
+  // 6. Disponibilidad, búsqueda de empleo o nuevas ofertas
+  const asksAvailabilityOrOffers =
+    q.includes("disponib") ||
+    q.includes("availab") ||
+    q.includes("busc") ||
+    q.includes("looking") ||
+    q.includes("procur") ||
+    q.includes("oferta") ||
+    q.includes("offer") ||
+    q.includes("oportun") ||
+    q.includes("opportun") ||
+    q.includes("emplead") ||
+    q.includes("employed") ||
+    q.includes("empregad") ||
+    q.includes("vacant") ||
+    q.includes("role");
+
+  if (asksAvailabilityOrOffers) {
+    if (lang === "en") {
+      return "Moroni is currently looking for new opportunities, and even when employed, he is always open to receiving offers and listening carefully to every opportunity or problem to solve.";
+    }
+    if (lang === "pt") {
+      return "Atualmente Moroni está buscando novas oportunidades, e mesmo quando estiver empregado, continua aberto a receber ofertas e ouvir com atenção cada oportunidade ou problema a resolver.";
+    }
+    return "Actualmente Moroni está buscando nuevas oportunidades, e incluso si en algún momento está empleado, le gusta recibir ofertas y escuchar con atención y detalle cada oportunidad o problema por resolver.";
+  }
+
+  // 7. Estudios superiores / BYU / Udemy
   if (
     q.includes("estud") ||
     q.includes("study") ||
@@ -1096,14 +1241,15 @@ function generateSmartCvAnswer(rawQuestion: string, lang: Lang): string {
     q.includes("gradua")
   ) {
     if (lang === "en") {
-      return "Moroni is pursuing a Bachelor's of Information Technology at BYU-Pathway Worldwide / Ensign College (2026 – Present). He also completed Udemy coursework in Salesforce Administration, IT Support, Intro to AI Agents & Agentic AI, Excel + AI, and ChatGPT, alongside technical training at ETE Cícero Dias and EnNET.";
+      return "Moroni is pursuing a Bachelor's of Information Technology at BYU-Pathway Worldwide / Ensign College (2026 – Present), attended the ETE Cícero Dias technical high school (ensino avançado) in Recife, Pernambuco, Brazil, and completed Udemy courses in Salesforce Administration, IT Support, Intro to AI Agents & Agentic AI, Excel + AI, and ChatGPT.";
     }
     if (lang === "pt") {
-      return "Moroni cursa o Bachelor's of Information Technology na BYU-Pathway Worldwide / Ensign College (2026 – Atual). Também concluiu cursos na Udemy sobre Salesforce Administrator, IT Support, Intro to AI Agents & Agentic AI, Excel + AI e ChatGPT, além de formação técnica na ETE Cícero Dias e EnNET.";
+      return "Moroni cursa o Bachelor's of Information Technology na BYU-Pathway Worldwide / Ensign College (2026 – Atual), estudou na escola técnica de ensino avançado ETE Cícero Dias em Recife, Pernambuco, Brasil, e concluiu cursos na Udemy sobre Salesforce Administrator, IT Support, Intro to AI Agents & Agentic AI, Excel + AI e ChatGPT.";
     }
-    return "Moroni cursa el Bachelor's of Information Technology en BYU-Pathway Worldwide / Ensign College (2026 – Presente). Además realizó cursos en Udemy sobre Salesforce Administrator, IT Support, Intro to AI Agents & Agentic AI, Excel + AI y ChatGPT, y formación técnica en ETE Cícero Dias y EnNET.";
+    return "Moroni cursa el Bachelor's of Information Technology en BYU-Pathway Worldwide / Ensign College (2026 – Presente), estudió en una escuela técnica de ensino avanzado ETE Cícero Dias en Recife, Pernambuco, Brasil, y realizó cursos en Udemy sobre Salesforce Administrator, IT Support, Intro to AI Agents & Agentic AI, Excel + AI y ChatGPT.";
   }
 
+  // 8. Idiomas
   if (
     q.includes("idioma") ||
     q.includes("language") ||
@@ -1127,6 +1273,7 @@ function generateSmartCvAnswer(rawQuestion: string, lang: Lang): string {
     return "Moroni habla portugués y español con fluidez y tiene nivel intermedio de inglés, que practica activamente y aplica en soporte bilingüe y entornos internacionales.";
   }
 
+  // 9. Cognizant
   if (
     q.includes("cognizant") ||
     q.includes("servicenow") ||
@@ -1144,6 +1291,7 @@ function generateSmartCvAnswer(rawQuestion: string, lang: Lang): string {
     return "En Cognizant (Sep 2024 – Sep 2026, CABA, Argentina), Moroni se desempeñó como Programmer Analyst – Help Desk Agent. Resolvió incidencias bilingües en ServiceNow (incluyendo 60+ reseteos de contraseña en menos de 1 hora), mejoró la base de conocimiento (+18% de satisfacción de clientes) y creó dashboards y automatizaciones que redujeron un 35% el tiempo de adaptación de analistas.";
   }
 
+  // 10. SETA
   if (
     q.includes("seta") ||
     q.includes("aduan") ||
@@ -1163,6 +1311,7 @@ function generateSmartCvAnswer(rawQuestion: string, lang: Lang): string {
     return "En SETA (Ene 2024 – Jul 2024, Pernambuco, Brasil), Moroni dio soporte a tiendas Shopify, procesó 1.000+ facturas aduaneras en 4 días evitando cargos de importación y ahorrando meses de costos adicionales, optimizó flujos de tickets y aduanas y mejoró en un 15% la eficiencia de gestión de tickets.";
   }
 
+  // 11. Proyectos y habilidades técnicas
   if (
     q.includes("proyecto") ||
     q.includes("project") ||
@@ -1190,6 +1339,7 @@ function generateSmartCvAnswer(rawQuestion: string, lang: Lang): string {
     return "El perfil técnico de Moroni abarca ServiceNow, Windows Server y Active Directory, AWS EC2 y Fleet Manager, Python, Flask, APIs, SQL, Next.js y automatizaciones con IA. En GitHub, sus proyectos académicos y prácticos incluyen AgroDose Calculator (fertilizer-calculator) y cuatro repositorios de CS104 en Ensign College: API Pulse Reader, Flask Route Quiz Engine, LedgerFlow Python y NumberCraft Lab.";
   }
 
+  // 12. Liderazgo y Só Motor
   if (
     q.includes("lider") ||
     q.includes("lead") ||
@@ -1211,12 +1361,12 @@ function generateSmartCvAnswer(rawQuestion: string, lang: Lang): string {
   }
 
   if (lang === "en") {
-    return `Regarding "${rawQuestion}": Moroni Silva is a Technical Support Engineer & System Administrator based in Buenos Aires, Argentina, with 2 years at Cognizant (-35% analyst ramp-up via dashboards/automations, +18% customer satisfaction), 1,000+ customs invoices processed in 4 days at SETA, fluent Portuguese & Spanish, intermediate English, and active IT studies at BYU-Pathway Worldwide / Ensign College.`;
+    return `Regarding "${rawQuestion}": Moroni Silva is a Technical Support Engineer & System Administrator in Buenos Aires, Argentina, with 2 years at Cognizant (-35% analyst ramp-up via dashboards/automations, +18% customer satisfaction), 1,000+ customs invoices in 4 days at SETA, fluent Portuguese & Spanish, intermediate English, IT studies at BYU-Pathway Worldwide / Ensign College, and a strong focus on values, attentive listening, and new ideas.`;
   }
   if (lang === "pt") {
-    return `Sobre "${rawQuestion}": Moroni Silva é Technical Support Engineer & System Administrator em Buenos Aires, Argentina, com 2 anos na Cognizant (-35% de ramp-up de analistas com dashboards/automações, +18% de satisfação), 1.000+ faturas aduaneiras em 4 dias na SETA, português e espanhol fluentes, inglês intermediário e graduação em TI na BYU-Pathway Worldwide / Ensign College.`;
+    return `Sobre "${rawQuestion}": Moroni Silva é Technical Support Engineer & System Administrator em Buenos Aires, Argentina, com 2 anos na Cognizant (-35% de ramp-up de analistas com dashboards/automações, +18% de satisfação), 1.000+ faturas aduaneiras em 4 dias na SETA, português e espanhol fluentes, inglês intermediário, graduação em TI na BYU-Pathway Worldwide / Ensign College e foco em valores, escuta atenta e novas ideias.`;
   }
-  return `Sobre "${rawQuestion}": Moroni Silva es Technical Support Engineer & System Administrator en Buenos Aires, Argentina, con 2 años en Cognizant (-35% de ramp-up de analistas con dashboards/automatizaciones, +18% de satisfacción), 1.000+ facturas aduaneras en 4 días en SETA, portugués y español fluidos, inglés intermedio y estudios de TI en BYU-Pathway Worldwide / Ensign College.`;
+  return `Sobre "${rawQuestion}": Moroni Silva es Technical Support Engineer & System Administrator en Buenos Aires, Argentina, con 2 años en Cognizant (-35% de ramp-up de analistas con dashboards/automatizaciones, +18% de satisfacción), 1.000+ facturas aduaneras en 4 días en SETA, portugués y español fluidos, inglés intermedio, estudios de TI en BYU-Pathway Worldwide / Ensign College y foco en valores, escucha atenta y nuevas ideas.`;
 }
 
 export default function PortfolioPage() {
@@ -1366,7 +1516,7 @@ export default function PortfolioPage() {
       </header>
 
       <main className="relative mx-auto max-w-6xl space-y-12 px-6 py-10">
-        {/* Tarjeta Superior: Foto Circular + Nombre + Rol más chico + Typewriter + CV Embebido y LinkedIn */}
+        {/* Tarjeta Superior */}
         <section className="rounded-3xl border border-cyan-400/30 bg-[#08101d]/90 p-7 shadow-[0_0_50px_rgba(34,211,238,0.06)] sm:p-10">
           <div className="flex flex-col items-center gap-8 md:flex-row md:items-center">
             <div className="shrink-0">
@@ -1393,14 +1543,12 @@ export default function PortfolioPage() {
                 {t.roleTitle}
               </p>
 
-              {/* Escritura letra por letra de competencias */}
               <div className="mt-4 min-h-[2rem] text-sm font-semibold tracking-wide text-slate-200 sm:text-base">
                 <span className="text-cyan-400">&gt; </span>
                 <span>{typedKeyword}</span>
                 <span className="ml-0.5 inline-block h-4 w-0.5 animate-pulse bg-cyan-300 align-middle" />
               </div>
 
-              {/* Acciones principales: CV Embebido y LinkedIn primero */}
               <div className="mt-6 flex flex-wrap items-center justify-center gap-3 md:justify-start">
                 <button
                   type="button"
@@ -1418,556 +1566,3 @@ export default function PortfolioPage() {
                   target="_blank"
                   rel="noreferrer"
                   className="rounded-xl border border-cyan-400/40 bg-cyan-400/10 px-5 py-2.5 text-sm font-semibold text-cyan-200 transition hover:bg-cyan-400/20"
-                >
-                  {t.btnLinkedin} ↗
-                </a>
-
-                <a
-                  href={GITHUB_PROFILE_URL}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-medium text-slate-300 transition hover:border-white/30 hover:text-white"
-                >
-                  {t.btnGithub} ↗
-                </a>
-              </div>
-
-              {/* Copiar correo y teléfono con confirmación visual */}
-              <div className="mt-4 flex flex-wrap items-center justify-center gap-2 md:justify-start">
-                <button
-                  type="button"
-                  onClick={() => handleCopy(CONTACT_EMAIL, "email")}
-                  className="rounded-lg border border-white/10 bg-[#050a14] px-3 py-1.5 text-xs text-slate-300 transition hover:border-cyan-400/40 hover:text-cyan-200"
-                >
-                  {copiedField === "email" ? t.copiedLabel : `${t.btnCopyEmail} (${CONTACT_EMAIL})`}
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => handleCopy(CONTACT_PHONE, "phone")}
-                  className="rounded-lg border border-white/10 bg-[#050a14] px-3 py-1.5 text-xs text-slate-300 transition hover:border-cyan-400/40 hover:text-cyan-200"
-                >
-                  {copiedField === "phone" ? t.copiedLabel : `${t.btnCopyPhone} (${CONTACT_PHONE})`}
-                </button>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Acerca de mí */}
-        <section
-          id="about"
-          className="scroll-mt-24 rounded-3xl border border-cyan-500/25 bg-[#08101d]/80 p-7 sm:p-9"
-        >
-          <p className="text-xs font-semibold tracking-wider text-cyan-300 uppercase">
-            {t.aboutEyebrow}
-          </p>
-          <h2 className="mt-1 text-2xl font-bold text-cyan-300 sm:text-3xl">{t.aboutTitle}</h2>
-
-          <p className="mt-4 text-sm leading-relaxed text-slate-200 sm:text-base">{t.aboutIntro}</p>
-
-          <div className="mt-6 space-y-4 border-t border-cyan-500/15 pt-6">
-            {t.aboutBlocks.map((block) => (
-              <div key={block.label}>
-                <h3 className="text-sm font-semibold text-cyan-300">{block.label}</h3>
-                <p className="mt-1 text-sm leading-relaxed text-slate-300">{block.value}</p>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-6 flex justify-end">
-            <a
-              href="#experience"
-              className="rounded-full border border-cyan-400/40 px-4 py-2 text-xs font-semibold text-cyan-200 transition hover:bg-cyan-400/10"
-            >
-              {t.btnMoreExperience}
-            </a>
-          </div>
-        </section>
-
-        {/* Habilidades */}
-        <section
-          id="skills"
-          className="scroll-mt-24 rounded-3xl border border-cyan-400/30 bg-[#08101d]/80 p-7 sm:p-9"
-        >
-          <p className="text-xs font-semibold tracking-wider text-cyan-300 uppercase">
-            {t.skillsEyebrow}
-          </p>
-          <h2 className="mt-1 text-2xl font-bold text-cyan-300 sm:text-3xl">{t.skillsTitle}</h2>
-
-          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {t.skillGroups.map((group) => (
-              <div
-                key={group.category}
-                className="rounded-2xl border border-cyan-500/25 bg-[#050a14]/90 p-5"
-              >
-                <h3 className="text-sm font-bold text-cyan-300">{group.category}</h3>
-                <ul className="mt-3 space-y-1.5 text-xs leading-relaxed text-slate-300 sm:text-sm">
-                  {group.items.map((item) => (
-                    <li key={item} className="flex items-start gap-2">
-                      <span className="text-cyan-400">•</span>
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Educación */}
-        <section
-          id="education"
-          className="scroll-mt-24 rounded-3xl border border-cyan-500/25 bg-[#08101d]/80 p-7 sm:p-9"
-        >
-          <p className="text-xs font-semibold tracking-wider text-cyan-300 uppercase">
-            {t.educationEyebrow}
-          </p>
-          <h2 className="mt-1 text-2xl font-bold text-cyan-300 sm:text-3xl">{t.educationTitle}</h2>
-
-          <div className="mt-6 grid gap-4 md:grid-cols-2">
-            {t.education.map((ed) => (
-              <div
-                key={`${ed.title}-${ed.period}`}
-                className="rounded-2xl border border-cyan-500/20 bg-[#050a14]/80 p-5"
-              >
-                <div className="flex items-center justify-between gap-2 text-xs text-cyan-300">
-                  <span>{ed.period}</span>
-                  <span className="text-slate-400">{ed.location}</span>
-                </div>
-                <h3 className="mt-2 text-sm font-semibold text-white sm:text-base">{ed.title}</h3>
-                <p className="mt-1 text-xs text-slate-300 sm:text-sm">{ed.institution}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Experiencia */}
-        <section
-          id="experience"
-          className="scroll-mt-24 rounded-3xl border border-cyan-500/25 bg-[#08101d]/80 p-7 sm:p-9"
-        >
-          <p className="text-xs font-semibold tracking-wider text-cyan-300 uppercase">
-            {t.experienceEyebrow}
-          </p>
-          <h2 className="mt-1 text-2xl font-bold text-cyan-300 sm:text-3xl">{t.experienceTitle}</h2>
-
-          <div className="mt-6 space-y-4">
-            {t.experience.map((exp) => (
-              <div
-                key={`${exp.company}-${exp.period}`}
-                className="rounded-2xl border border-cyan-500/20 bg-[#050a14]/80 p-5"
-              >
-                <div className="flex flex-col justify-between gap-1 sm:flex-row sm:items-center">
-                  <div>
-                    <h3 className="text-base font-semibold text-white sm:text-lg">{exp.role}</h3>
-                    <p className="text-xs text-cyan-300 sm:text-sm">
-                      {exp.company} • <span className="text-slate-400">{exp.location}</span>
-                    </p>
-                  </div>
-                  <span className="text-xs text-slate-400">{exp.period}</span>
-                </div>
-                <p className="mt-2.5 text-sm leading-relaxed text-slate-300">{exp.description}</p>
-                <div className="mt-3 flex flex-wrap gap-1.5">
-                  {exp.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-md border border-cyan-400/20 bg-cyan-400/5 px-2.5 py-0.5 text-xs text-cyan-200"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Proyectos y Apps Académicas con buscador + filtros */}
-        <section
-          id="projects"
-          className="scroll-mt-24 rounded-3xl border border-cyan-400/30 bg-[#08101d]/80 p-7 sm:p-9"
-        >
-          <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
-            <div>
-              <p className="text-xs font-semibold tracking-wider text-cyan-300 uppercase">
-                {t.projectsEyebrow}
-              </p>
-              <h2 className="mt-1 text-2xl font-bold text-cyan-300 sm:text-3xl">{t.projectsTitle}</h2>
-            </div>
-
-            <div className="flex flex-wrap gap-2">
-              {filterOptions.map((opt) => {
-                const active = selectedCategory === opt.key;
-                return (
-                  <button
-                    key={opt.key}
-                    type="button"
-                    onClick={() => setSelectedCategory(opt.key)}
-                    className={`rounded-lg px-3.5 py-1.5 text-xs font-medium transition ${
-                      active
-                        ? "bg-cyan-400 text-slate-950"
-                        : "border border-white/15 bg-white/5 text-slate-300 hover:border-cyan-400/40 hover:text-white"
-                    }`}
-                  >
-                    {opt.label}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Buscador por tecnología o palabra clave */}
-          <div className="mt-5 flex items-center gap-2">
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder={t.searchPlaceholder}
-              className="w-full rounded-xl border border-white/15 bg-[#050a14] px-4 py-2.5 text-sm text-white placeholder-slate-500 outline-none focus:border-cyan-400"
-            />
-            {searchQuery && (
-              <button
-                type="button"
-                onClick={() => setSearchQuery("")}
-                className="shrink-0 rounded-xl border border-white/15 bg-white/5 px-3.5 py-2.5 text-xs text-slate-300 hover:text-white"
-              >
-                {t.clearSearch}
-              </button>
-            )}
-          </div>
-
-          {visibleProjects.length === 0 ? (
-            <div className="mt-6 rounded-2xl border border-white/10 bg-[#050a14]/70 p-6 text-center text-sm text-slate-400">
-              {t.noProjectsMatch}
-            </div>
-          ) : (
-            <div className="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-              {visibleProjects.map((project) => (
-                <article
-                  key={project.id}
-                  className="flex flex-col justify-between rounded-2xl border border-cyan-500/25 bg-[#050a14]/90 p-5 transition hover:border-cyan-400/60"
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-2 text-xs text-slate-400">
-                      <span className="rounded-md border border-cyan-400/25 bg-cyan-400/10 px-2.5 py-0.5 font-medium text-cyan-300">
-                        {project.categoryLabel}
-                      </span>
-                      <span>{project.period}</span>
-                    </div>
-
-                    <h3 className="mt-3 text-lg font-semibold text-white">{project.title}</h3>
-                    <p className="mt-2 text-xs leading-relaxed text-slate-300 sm:text-sm">
-                      {project.summary}
-                    </p>
-                    <p className="mt-2.5 text-xs font-medium text-cyan-200">
-                      {t.impactPrefix} {project.impact}
-                    </p>
-                  </div>
-
-                  <div className="mt-5">
-                    <div className="flex flex-wrap gap-1.5">
-                      {project.stack.map((tech) => (
-                        <span
-                          key={tech}
-                          className="rounded-md bg-white/5 px-2 py-0.5 text-xs text-slate-300"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-
-                    <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-3">
-                      <button
-                        type="button"
-                        onClick={() => setActiveProject(project)}
-                        className="text-xs font-semibold text-cyan-300 hover:text-cyan-200 sm:text-sm"
-                      >
-                        {t.viewDetails}
-                      </button>
-                      <a
-                        href={project.githubUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="rounded-lg border border-cyan-400/35 px-3 py-1 text-xs font-medium text-cyan-200 transition hover:bg-cyan-400/10"
-                      >
-                        {t.repoLink}
-                      </a>
-                    </div>
-                  </div>
-                </article>
-              ))}
-            </div>
-          )}
-        </section>
-
-        {/* Asistente Inteligente de CV */}
-        <section
-          id="chat-cv"
-          className="scroll-mt-24 rounded-3xl border border-cyan-400/35 bg-[#08101d]/90 p-7 sm:p-9"
-        >
-          <p className="text-xs font-semibold tracking-wider text-cyan-300 uppercase">
-            {t.chatEyebrow}
-          </p>
-          <h2 className="mt-1 text-2xl font-bold text-cyan-300 sm:text-3xl">{t.chatTitle}</h2>
-          <p className="mt-2 text-sm text-slate-300">{t.chatSubtitle}</p>
-
-          <div className="mt-4 flex flex-wrap gap-2">
-            {t.suggestedQuestions.map((q) => (
-              <button
-                key={q}
-                type="button"
-                onClick={() => askCv(q)}
-                className="rounded-full border border-cyan-400/25 bg-cyan-400/5 px-3.5 py-1.5 text-xs text-cyan-100 transition hover:border-cyan-400/60 hover:bg-cyan-400/15"
-              >
-                {q}
-              </button>
-            ))}
-          </div>
-
-          <div className="mt-5 max-h-80 space-y-3 overflow-y-auto rounded-2xl border border-white/10 bg-[#050811] p-4">
-            {messages.map((m, idx) => (
-              <div
-                key={idx}
-                className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}
-              >
-                <div
-                  className={`max-w-2xl rounded-2xl px-4 py-3 text-sm leading-relaxed ${
-                    m.role === "user"
-                      ? "bg-cyan-400 font-medium text-slate-950"
-                      : "border border-cyan-500/20 bg-[#08101d] text-slate-200"
-                  }`}
-                >
-                  {m.content}
-                </div>
-              </div>
-            ))}
-            {isSending && <p className="text-xs text-cyan-300">{t.chatThinking}</p>}
-          </div>
-
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              askCv();
-            }}
-            className="mt-4 flex gap-3"
-          >
-            <input
-              type="text"
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              placeholder={t.chatPlaceholder}
-              className="flex-1 rounded-xl border border-white/15 bg-[#050811] px-4 py-3 text-sm text-white placeholder-slate-500 outline-none focus:border-cyan-400"
-            />
-            <button
-              type="submit"
-              disabled={isSending}
-              className="rounded-xl bg-cyan-400 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-cyan-300 disabled:opacity-50"
-            >
-              {t.chatSend}
-            </button>
-          </form>
-        </section>
-      </main>
-
-      <footer className="border-t border-white/10 py-8 text-center text-xs text-slate-400">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-6 sm:flex-row">
-          <span>{t.footerText}</span>
-          <span>
-            {CONTACT_EMAIL} • {CONTACT_PHONE}
-          </span>
-        </div>
-      </footer>
-
-      {/* Modal de CV Embebido (PDF iframe + Resumen estructurado) */}
-      {isCvModalOpen && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
-          onClick={() => setIsCvModalOpen(false)}
-        >
-          <div
-            className="flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-cyan-400/35 bg-[#f5f2e8] text-slate-900 shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-300 bg-[#efeadd] px-6 py-4">
-              <div className="flex items-center gap-3">
-                <img
-                  src={AVATAR_SRC}
-                  alt="Moroni Silva"
-                  className="h-12 w-12 rounded-full border border-slate-400 object-cover object-top"
-                />
-                <div>
-                  <h3 className="text-lg font-bold text-slate-950 sm:text-xl">{t.cvModalTitle}</h3>
-                  <p className="text-xs text-slate-700">
-                    {CONTACT_PHONE} | {CONTACT_EMAIL} |{" "}
-                    <a href={LINKEDIN_URL} target="_blank" rel="noreferrer" className="underline">
-                      LinkedIn
-                    </a>
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => setCvModalTab("pdf")}
-                  className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
-                    cvModalTab === "pdf"
-                      ? "bg-slate-900 text-white"
-                      : "border border-slate-400 bg-white text-slate-800 hover:bg-slate-100"
-                  }`}
-                >
-                  {t.cvTabPdf}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setCvModalTab("summary")}
-                  className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
-                    cvModalTab === "summary"
-                      ? "bg-slate-900 text-white"
-                      : "border border-slate-400 bg-white text-slate-800 hover:bg-slate-100"
-                  }`}
-                >
-                  {t.cvTabSummary}
-                </button>
-                <a
-                  href={CV_PDF_SRC}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="rounded-lg border border-slate-400 bg-white px-3 py-1.5 text-xs font-semibold text-slate-900 hover:bg-slate-100"
-                >
-                  {t.cvModalDownload} ↗
-                </a>
-                <button
-                  type="button"
-                  onClick={() => setIsCvModalOpen(false)}
-                  className="rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-800"
-                >
-                  {t.cvModalClose}
-                </button>
-              </div>
-            </div>
-
-            <div className="flex-1 overflow-y-auto p-6">
-              {cvModalTab === "pdf" ? (
-                <div className="space-y-3">
-                  <p className="text-xs text-slate-600">{t.cvPdfMissingHint}</p>
-                  <div className="h-[62vh] w-full overflow-hidden rounded-xl border border-slate-300 bg-white">
-                    <iframe
-                      src={CV_PDF_SRC}
-                      title="Moroni Silva CV PDF"
-                      className="h-full w-full"
-                    />
-                  </div>
-                </div>
-              ) : (
-                <div className="space-y-5 text-sm leading-relaxed text-slate-800">
-                  <div>
-                    <h4 className="text-xs font-bold tracking-wider text-slate-950 uppercase">
-                      Professional Summary
-                    </h4>
-                    <p className="mt-1">{t.aboutIntro}</p>
-                  </div>
-
-                  <div>
-                    <h4 className="text-xs font-bold tracking-wider text-slate-950 uppercase">
-                      {t.experienceTitle}
-                    </h4>
-                    <div className="mt-2 space-y-3">
-                      {t.experience.map((item) => (
-                        <div key={`${item.company}-cv`} className="border-l-2 border-cyan-700 pl-3">
-                          <p className="font-bold text-slate-950">
-                            {item.role} — {item.company}{" "}
-                            <span className="font-normal text-slate-600">({item.period})</span>
-                          </p>
-                          <p className="text-xs text-slate-700 sm:text-sm">{item.description}</p>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div>
-                    <h4 className="text-xs font-bold tracking-wider text-slate-950 uppercase">
-                      {t.educationTitle}
-                    </h4>
-                    <div className="mt-2 space-y-2">
-                      {t.education.map((ed) => (
-                        <div key={`${ed.title}-cv`}>
-                          <p className="font-semibold text-slate-950">
-                            {ed.title} — <span className="font-normal">{ed.institution}</span>{" "}
-                            <span className="text-xs text-slate-600">({ed.period})</span>
-                          </p>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Modal de detalle de proyecto */}
-      {activeProject && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
-          onClick={() => setActiveProject(null)}
-        >
-          <div
-            className="w-full max-w-xl rounded-2xl border border-cyan-400/35 bg-[#08101d] p-6 text-slate-100"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <span className="text-xs font-semibold text-cyan-300">
-                  {activeProject.categoryLabel} • {activeProject.period}
-                </span>
-                <h3 className="mt-1 text-2xl font-bold text-white">{activeProject.title}</h3>
-              </div>
-              <button
-                type="button"
-                onClick={() => setActiveProject(null)}
-                className="rounded-lg border border-white/15 px-2.5 py-1 text-xs text-slate-300 hover:bg-white/10"
-              >
-                {t.cvModalClose}
-              </button>
-            </div>
-
-            <p className="mt-4 text-sm leading-relaxed text-slate-300">{activeProject.summary}</p>
-            <p className="mt-3 rounded-xl border border-cyan-400/25 bg-cyan-400/10 p-3 text-xs text-cyan-200">
-              {t.impactPrefix} {activeProject.impact}
-            </p>
-
-            <ul className="mt-4 space-y-2 text-sm text-slate-200">
-              {activeProject.highlights.map((h) => (
-                <li key={h} className="flex items-start gap-2">
-                  <span className="text-cyan-400">•</span>
-                  <span>{h}</span>
-                </li>
-              ))}
-            </ul>
-
-            <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
-              <div className="flex flex-wrap gap-1.5">
-                {activeProject.stack.map((s) => (
-                  <span key={s} className="rounded-md bg-white/5 px-2.5 py-1 text-xs text-slate-300">
-                    {s}
-                  </span>
-                ))}
-              </div>
-              <a
-                href={activeProject.githubUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="rounded-lg bg-cyan-400 px-3.5 py-1.5 text-xs font-semibold text-slate-950 hover:bg-cyan-300"
-              >
-                {t.repoLink}
-              </a>
-            </div>
-          </div>
-        </div>
-      )}
-    </div>
-  );
-}
