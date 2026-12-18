@@ -13,8 +13,12 @@ interface ProjectItem {
   summary: string;
   impact: string;
   stack: string[];
-  githubUrl: string;
-  highlights: string[];
+  githubUrl?: string;
+  caseStudy: {
+    challenge: string;
+    solution: string;
+    result: string;
+  };
 }
 
 interface ExperienceEntry {
@@ -67,6 +71,18 @@ const LINKEDIN_URL = "https://www.linkedin.com/in/silva-moroni";
 const GITHUB_PROFILE_URL = "https://github.com/moronikassio-prog";
 const CONTACT_EMAIL = "moronikassio@gmail.com";
 const CONTACT_PHONE = "+54 9 11 6660-8793";
+const WHATSAPP_NUMBER = "5491166608793";
+const WHATSAPP_GREETING: Record<Lang, string> = {
+  es: "Hola Moroni, vi tu portafolio y me gustaría conversar.",
+  en: "Hi Moroni, I saw your portfolio and would like to talk.",
+  pt: "Olá Moroni, vi seu portfólio e gostaria de conversar.",
+};
+const whatsappUrl = (lang: Lang) =>
+  `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_GREETING[lang])}`;
+const emailUrl = (lang: Lang) =>
+  `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
+    lang === "en" ? "Contact from your portfolio" : lang === "pt" ? "Contato pelo portfólio" : "Contacto desde tu portafolio"
+  )}`;
 
 const TYPING_KEYWORDS = [
   "Python",
@@ -162,15 +178,19 @@ function generateSmartCvAnswer(rawQuestion: string, lang: Lang): string {
   }
 
   if (q.includes("secundar") || q.includes("high school") || q.includes("ensino m") || q.includes("ete") || q.includes("cícero")) {
-    return "ETE Cícero Dias (escuela técnica de ensino avanzado), Recife, Pernambuco, Brasil.";
+    return lang === "en"
+      ? "ETE Cícero Dias (technical high school, Multimedia Technician), Recife, Pernambuco, Brazil."
+      : lang === "pt"
+      ? "ETE Cícero Dias (escola técnica, Técnico em Multimídia), Recife, Pernambuco, Brasil."
+      : "ETE Cícero Dias (escuela técnica, Técnico en Multimedia), Recife, Pernambuco, Brasil.";
   }
 
   if (q.includes("mba") || q.includes("phd") || q.includes("doctor") || q.includes("maestr")) {
     return lang === "en"
-      ? "Currently pursuing a Bachelor's of Information Technology at BYU-Pathway Worldwide / Ensign College; MBA and PhD are future goals."
+      ? "Currently pursuing a Bachelor of Information Technology at BYU-Pathway Worldwide / Ensign College; an MBA and a PhD are future goals."
       : lang === "pt"
-      ? "Atualmente cursa o Bachelor's of Information Technology na BYU-Pathway Worldwide / Ensign College; MBA e PhD são planos futuros."
-      : "Actualmente cursa el Bachelor's of Information Technology en BYU-Pathway Worldwide / Ensign College; MBA y PhD son metas futuras.";
+      ? "Atualmente cursa o Bacharelado em Tecnologia da Informação na BYU-Pathway Worldwide / Ensign College; MBA e PhD são planos futuros."
+      : "Actualmente cursa la Licenciatura en Tecnologías de la Información en BYU-Pathway Worldwide / Ensign College; un MBA y un PhD son metas futuras.";
   }
 
   if (q.includes("valor") || q.includes("value") || q.includes("obedien") || q.includes("respet") || q.includes("honest")) {
@@ -182,16 +202,26 @@ function generateSmartCvAnswer(rawQuestion: string, lang: Lang): string {
   }
 
   if (q.includes("cognizant") || q.includes("seta") || q.includes("logro") || q.includes("experienc") || q.includes("python")) {
+    if (lang === "en") {
+      return detailed
+        ? "Cognizant (ServiceNow): 60+ password resets in under 1h, +18% customer satisfaction and -35% analyst ramp-up time with dashboards and automations. SETA: 1,000+ customs invoices in 4 days and +15% ticket efficiency. Python/Flask apps from CS104."
+        : "Technical support, systems and automation, with experience at Cognizant and SETA, team leadership and Python/Flask projects.";
+    }
+    if (lang === "pt") {
+      return detailed
+        ? "Cognizant (ServiceNow): 60+ resets de senha em menos de 1h, +18% de satisfação e -35% no tempo de capacitação com dashboards e automações. SETA: 1.000+ faturas aduaneiras em 4 dias e +15% de eficiência. Apps em Python/Flask do CS104."
+        : "Suporte técnico, sistemas e automação, com experiência na Cognizant e na SETA, liderança de equipes e projetos em Python/Flask.";
+    }
     return detailed
-      ? "Cognizant (ServiceNow): 60+ reseteos en <1h, +18% satisfacción y -35% ramp-up con dashboards/automatizaciones. SETA: 1.000+ facturas aduaneras en 4 días y +15% eficiencia. Apps en Python/Flask y CS104."
-      : "Soporte técnico, sistemas y automatización con experiencia en Cognizant, SETA, liderazgo y proyectos en Python/Flask.";
+      ? "Cognizant (ServiceNow): 60+ reseteos de contraseña en menos de 1h, +18% de satisfacción y -35% en el tiempo de capacitación con dashboards y automatizaciones. SETA: 1.000+ facturas aduaneras en 4 días y +15% de eficiencia. Apps en Python/Flask de CS104."
+      : "Soporte técnico, sistemas y automatización, con experiencia en Cognizant y SETA, liderazgo de equipos y proyectos en Python/Flask.";
   }
 
   return lang === "en"
     ? "Moroni Silva is a Brazilian Technical Support Engineer & System Administrator based in Buenos Aires. Ask for details if you want metrics or dates."
     : lang === "pt"
-    ? "Moroni Silva é Technical Support Engineer & System Administrator brasileiro em Buenos Aires. Peça detalhes se quiser métricas ou datas."
-    : "Moroni Silva es Technical Support Engineer & System Administrator brasileño en Buenos Aires. Pide detalles si quieres métricas o fechas.";
+    ? "Moroni Silva é engenheiro de suporte técnico e administrador de sistemas, brasileiro, e mora em Buenos Aires. Peça detalhes se quiser métricas ou datas."
+    : "Moroni Silva es ingeniero de soporte técnico y administrador de sistemas, brasileño, y vive en Buenos Aires. Pedí detalles si querés métricas o fechas.";
 }
 
 const DATA: Record<
@@ -206,6 +236,7 @@ const DATA: Record<
       faq: string;
       chat: string;
       menuBtn: string;
+      closeBtn: string;
       menuTitle: string;
       viewCv: string;
       talk: string;
@@ -217,6 +248,8 @@ const DATA: Record<
     heroSubtitle: string;
     btnCv: string;
     btnLinkedin: string;
+    btnEmail: string;
+    btnWhatsapp: string;
     copyEmail: string;
     copyPhone: string;
     copied: string;
@@ -228,6 +261,8 @@ const DATA: Record<
     projectsTitle: string;
     searchPlaceholder: string;
     filterAll: string;
+    filterLabels: Record<ProjectItem["category"], string>;
+    caseLabels: { challenge: string; solution: string; result: string };
     viewDetails: string;
     repoLink: string;
     projects: ProjectItem[];
@@ -260,6 +295,10 @@ const DATA: Record<
     ctaDesc: string;
     ctaLinkedin: string;
     ctaCv: string;
+    ctaEmail: string;
+    ctaWhatsapp: string;
+    footerTitlePrefix: string;
+    footerTitleAccent: string;
     footerTagline: string;
     footerNavTitle: string;
     modalCvTitle: string;
@@ -267,6 +306,7 @@ const DATA: Record<
     openPdf: string;
     tabPdf: string;
     tabSummary: string;
+    pdfFallback: string;
   }
 > = {
   es: {
@@ -278,6 +318,7 @@ const DATA: Record<
       process: "Cómo trabajo",
       faq: "FAQ",
       chat: "CV IA",
+      closeBtn: "CERRAR",
       menuBtn: "MENÚ",
       menuTitle: "Navegación desplegable",
       viewCv: "Ver CV",
@@ -287,9 +328,11 @@ const DATA: Record<
     heroTitlePrefix: "Resuelvo incidencias y ",
     heroTitleAccent: "automatizo procesos",
     heroTitleSuffix: " que hacen crecer tu operación.",
-    heroSubtitle: "Moroni Silva • Technical Support Engineer & System Administrator (PT / ES / EN).",
+    heroSubtitle: "Moroni Silva • Ingeniero de Soporte Técnico y Administrador de Sistemas (PT / ES / EN).",
     btnCv: "Ver CV embebido",
     btnLinkedin: "LinkedIn",
+    btnEmail: "Email",
+    btnWhatsapp: "WhatsApp",
     copyEmail: "Copiar correo",
     copyPhone: "Copiar teléfono",
     copied: "¡Copiado!",
@@ -306,15 +349,17 @@ const DATA: Record<
     projectsTitle: "Sistemas y apps que ya están funcionando",
     searchPlaceholder: "Buscar por stack o palabra clave (Python, Flask, ServiceNow, CS104)...",
     filterAll: "Todos",
+    filterLabels: { "Academic Apps": "Apps académicas", "AI & Automation": "IA y automatización", "Operations & Support": "Soporte y operaciones" },
+    caseLabels: { challenge: "Desafío", solution: "Qué hice", result: "Resultado" },
     viewDetails: "Ver detalles →",
     repoLink: "GitHub ↗",
     projects: [
-      { id: "agrodose", title: "AgroDose Calculator", period: "Académico", category: "Academic Apps", categoryLabel: "App Académica", summary: "Calculadora práctica para estimar fertilizantes con lógica estructurada.", impact: "Aplica validaciones y reglas condicionales.", stack: ["Logic", "Validation"], githubUrl: "https://github.com/moronikassio-prog/fertilizer-calculator.git", highlights: ["Validación de entradas.", "Versionado en GitHub."] },
-      { id: "api-pulse", title: "API Pulse Reader (CS104)", period: "CS104", category: "Academic Apps", categoryLabel: "App Académica", summary: "Lectura y revisión de respuestas de API en Python.", impact: "Depuración y análisis de datos JSON.", stack: ["Python", "APIs", "JSON"], githubUrl: "https://github.com/Ensign-College/cs104-7-5-reading-and-revising-an-api-pythonAPI-moronikassio-prog.git", highlights: ["Consumo de APIs.", "Revisión de código."] },
-      { id: "flask-quiz", title: "Flask Route Quiz Engine", period: "CS104", category: "Academic Apps", categoryLabel: "App Académica", summary: "App web con Flask enfocada en rutas HTTP y cuestionario interactivo.", impact: "Integra backend Flask con lógica de flujo.", stack: ["Python", "Flask"], githubUrl: "https://github.com/Ensign-College/cs104-7-3-flask-routing-quiz-codespace-pythonAPI-moronikassio-prog.git", highlights: ["Rutas en Flask.", "Codespaces / GitHub."] },
-      { id: "ledgerflow", title: "LedgerFlow Python", period: "CS104", category: "Academic Apps", categoryLabel: "App Académica", summary: "Registro de movimientos y cálculo de saldos en Python.", impact: "Seguimiento limpio de balances.", stack: ["Python", "Finance"], githubUrl: "https://github.com/Ensign-College/cs104-5-5-tracking-finances-python-tracking-finances-starter-moronikassio-prog.git", highlights: ["Acumulación precisa.", "Estructura clara."] },
-      { id: "cognizant-auto", title: "Dashboards & Automations", period: "Cognizant", category: "AI & Automation", categoryLabel: "IA & Automatización", summary: "Dashboards y automatizaciones para soporte multilingüe en ServiceNow.", impact: "-35% ramp-up y +18% satisfacción.", stack: ["ServiceNow", "Excel + AI"], githubUrl: GITHUB_PROFILE_URL, highlights: ["60+ resets en <1h.", "Mejora de KB."] },
-      { id: "seta-ops", title: "Customs & Ticket Workflows", period: "SETA", category: "Operations & Support", categoryLabel: "Soporte & Ops", summary: "Optimización de facturación aduanera y tickets para Shopify.", impact: "1.000+ facturas en 4 días.", stack: ["Shopify", "Workflows"], githubUrl: GITHUB_PROFILE_URL, highlights: ["+15% eficiencia.", "Menos costos extra."] },
+      { id: "agrodose", title: "AgroDose Calculator", period: "Académico", category: "Academic Apps", categoryLabel: "App académica", summary: "Calculadora para estimar dosis de fertilizante con lógica estructurada.", impact: "Validaciones de entrada y reglas condicionales.", stack: ["Python", "Lógica", "Validación"], githubUrl: "https://github.com/moronikassio-prog/fertilizer-calculator", caseStudy: { challenge: "Calcular a mano cuánto fertilizante aplicar es lento y fácil de errar.", solution: "Armé una calculadora que pide los datos, valida cada entrada y aplica reglas condicionales para devolver la dosis estimada.", result: "Resultados consistentes, sin cuentas manuales, y el código versionado en GitHub." } },
+      { id: "api-pulse", title: "API Pulse Reader (CS104)", period: "CS104", category: "Academic Apps", categoryLabel: "App académica", summary: "Lectura y revisión de respuestas de API en Python.", impact: "Depuración y análisis de datos JSON.", stack: ["Python", "APIs", "JSON"], githubUrl: "https://github.com/Ensign-College/cs104-7-5-reading-and-revising-an-api-pythonAPI-moronikassio-prog", caseStudy: { challenge: "Las respuestas de una API llegan como JSON crudo, difícil de leer y de depurar.", solution: "Escribí un script en Python que consume la API, recorre el JSON y extrae solo los datos útiles; después revisé el código para que sea más claro.", result: "Datos legibles y una base práctica para detectar errores en integraciones." } },
+      { id: "flask-quiz", title: "Flask Route Quiz Engine (CS104)", period: "CS104", category: "Academic Apps", categoryLabel: "App académica", summary: "App web en Flask con rutas HTTP y un cuestionario interactivo.", impact: "Conecta el backend en Flask con la lógica del flujo.", stack: ["Python", "Flask"], githubUrl: "https://github.com/Ensign-College/cs104-7-3-flask-routing-quiz-codespace-pythonAPI-moronikassio-prog", caseStudy: { challenge: "Entender cómo una app web conecta cada ruta HTTP con la lógica que hay detrás.", solution: "Desarrollé en GitHub Codespaces una app en Flask con una ruta para cada paso del cuestionario.", result: "Un flujo web completo y funcionando: pregunta, respuesta y resultado." } },
+      { id: "ledgerflow", title: "LedgerFlow Python (CS104)", period: "CS104", category: "Academic Apps", categoryLabel: "App académica", summary: "Registro de movimientos y cálculo de saldos en Python.", impact: "Seguimiento claro de saldos.", stack: ["Python", "Finanzas"], githubUrl: "https://github.com/Ensign-College/cs104-5-5-tracking-finances-python-tracking-finances-starter-moronikassio-prog", caseStudy: { challenge: "Llevar ingresos y gastos sin una herramienta termina en saldos que no cierran.", solution: "Programé en Python un registro que guarda cada movimiento y recalcula el saldo acumulado.", result: "Saldos exactos y una estructura clara, fácil de ampliar." } },
+      { id: "cognizant-auto", title: "Dashboards y automatizaciones", period: "Cognizant", category: "AI & Automation", categoryLabel: "IA y automatización", summary: "Dashboards y automatizaciones para soporte multilingüe en ServiceNow.", impact: "-35% en tiempo de capacitación y +18% de satisfacción.", stack: ["ServiceNow", "Excel + IA"], caseStudy: { challenge: "Los analistas nuevos tardaban en ganar autonomía para resolver incidentes en tres idiomas (PT/ES/EN) en ServiceNow.", solution: "Creé dashboards y automatizaciones con Excel + IA y actualicé la base de conocimiento con los incidentes más frecuentes.", result: "-35% en el tiempo de capacitación de analistas, +18% de satisfacción del cliente y más de 60 reseteos de contraseña en menos de una hora." } },
+      { id: "seta-ops", title: "Flujos de aduana y tickets", period: "SETA", category: "Operations & Support", categoryLabel: "Soporte y operaciones", summary: "Facturación aduanera y gestión de tickets para tiendas Shopify.", impact: "1.000+ facturas en 4 días.", stack: ["Shopify", "Flujos de trabajo"], caseStudy: { challenge: "Un volumen alto de facturas aduaneras pendientes de tiendas Shopify, con riesgo de pagar tasas de importación.", solution: "Organicé el procesamiento de facturas, ordené el flujo de tickets y planifiqué las tareas del equipo.", result: "Más de 1.000 facturas procesadas en 4 días sin tasas extra y +15% de eficiencia en la gestión de tickets." } },
     ],
     profileEyebrow: "Perfil",
     profileTitle: "Trayectoria, educación y experiencia",
@@ -326,26 +371,26 @@ const DATA: Record<
       { label: "Experiencia & Liderazgo", value: "Cognizant (+18% satisfacción, -35% ramp-up), SETA (1.000+ facturas aduaneras en 4 días, +15% eficiencia) y liderazgo de equipos de hasta 50 personas." },
       { label: "Vida Personal", value: "Portugués y Español fluidos, Inglés intermedio. Casado hace poco más de un año; lectura, tecnología, fútbol, ciclismo y escucha atenta a nuevas oportunidades." },
     ],
-    skillsEyebrow: "Expertise & Capabilities",
+    skillsEyebrow: "Especialidades",
     skillsTitle: "Habilidades.",
     skillGroups: [
-      { category: "Support & ITSM", items: ["ServiceNow", "PT / ES / EN Help Desk", "Root Cause Analysis", "Knowledge Base", "SLA Handling"] },
-      { category: "Systems & Cloud", items: ["Windows Server", "Active Directory & GPO", "AWS EC2", "Fleet Manager", "Virtualization"] },
-      { category: "Code & Automation", items: ["Python", "Flask & APIs", "Next.js & TypeScript", "SQL", "Excel + AI Dashboards"] },
+      { category: "Soporte e ITSM", items: ["ServiceNow", "Mesa de ayuda PT / ES / EN", "Análisis de causa raíz", "Base de conocimiento", "Gestión de SLA"] },
+      { category: "Sistemas y Cloud", items: ["Windows Server", "Active Directory y GPO", "AWS EC2", "Fleet Manager", "Virtualización"] },
+      { category: "Código y automatización", items: ["Python", "Flask y APIs", "Next.js y TypeScript", "SQL", "Dashboards con Excel + IA"] },
     ],
     educationTitle: "Educación y Certificaciones",
     education: [
-      { title: "Bachelor's of Information Technology", institution: "BYU-Pathway Worldwide – Ensign College", period: "2026 – Presente", location: "EE. UU." },
-      { title: "Salesforce Admin, IT Support, AI Agents & Excel + AI", institution: "Udemy", period: "2024 – 2026", location: "Buenos Aires" },
-      { title: "Multimedia Technician (Ensino Avançado)", institution: "ETE Cícero Dias", period: "2017 – 2020", location: "Recife, Brasil" },
-      { title: "IT & Technical Support", institution: "EnNET", period: "2015 – 2017", location: "Pernambuco, Brasil" },
+      { title: "Licenciatura en Tecnologías de la Información", institution: "BYU-Pathway Worldwide – Ensign College", period: "2026 – Presente", location: "EE. UU." },
+      { title: "Certificaciones: Salesforce Admin, Soporte IT, Agentes de IA y Excel + IA", institution: "Udemy", period: "2024 – 2026", location: "Buenos Aires" },
+      { title: "Técnico en Multimedia", institution: "ETE Cícero Dias", period: "2017 – 2020", location: "Recife, Brasil" },
+      { title: "Profesional en TI y Soporte Técnico", institution: "EnNET", period: "2015 – 2017", location: "Pernambuco, Brasil" },
     ],
     experienceTitle: "Experiencia Profesional",
     experience: [
-      { role: "Programmer Analyst – Help Desk Agent", company: "Cognizant", period: "Sep 2024 – Sep 2026", location: "CABA, Argentina", description: "60+ reseteos de contraseña en <1h en ServiceNow, +18% satisfacción de clientes y -35% ramp-up con dashboards/automatizaciones.", tags: ["ServiceNow", "Dashboards", "Automation"] },
-      { role: "Customer Service & Technical Support", company: "SETA", period: "Ene 2024 – Jul 2024", location: "Pernambuco, Brasil", description: "1.000+ facturas aduaneras en 4 días para tiendas Shopify y +15% en eficiencia de tickets.", tags: ["Shopify", "Customs Ops", "Tickets"] },
-      { role: "Retail Operations & Event Marketing", company: "Só Motor Brazil", period: "Ago 2023 – Ene 2024", location: "Pernambuco, Brasil", description: "Operación en tienda y eventos (Autonor 2023, 50+ asistentes).", tags: ["Operations", "Events"] },
-      { role: "Full-time Missionary & Team Leader", company: "The Church of Jesus Christ of Latter-day Saints", period: "Jun 2021 – Jun 2023", location: "Brasil y Argentina", description: "Liderazgo de hasta 50 miembros y +20% en rendimiento de KPIs.", tags: ["Leadership", "KPIs"] },
+      { role: "Analista Programador – Agente de Mesa de Ayuda", company: "Cognizant", period: "Sep 2024 – Sep 2026", location: "CABA, Argentina", description: "60+ reseteos de contraseña en <1h en ServiceNow, +18% satisfacción de clientes y -35% ramp-up con dashboards/automatizaciones.", tags: ["ServiceNow", "Dashboards", "Automation"] },
+      { role: "Atención al Cliente y Soporte Técnico", company: "SETA", period: "Ene 2024 – Jul 2024", location: "Pernambuco, Brasil", description: "1.000+ facturas aduaneras en 4 días para tiendas Shopify y +15% en eficiencia de tickets.", tags: ["Shopify", "Customs Ops", "Tickets"] },
+      { role: "Embajador de Marca", company: "Só Motor Brazil", period: "Ago 2023 – Ene 2024", location: "Pernambuco, Brasil", description: "Operación en tienda y eventos (Autonor 2023, 50+ asistentes).", tags: ["Operations", "Events"] },
+      { role: "Misionero de Tiempo Completo y Líder de Equipo", company: "La Iglesia de Jesucristo de los Santos de los Últimos Días", period: "Jun 2021 – Jun 2023", location: "Brasil y Argentina", description: "Liderazgo de hasta 50 miembros y +20% en rendimiento de KPIs.", tags: ["Leadership", "KPIs"] },
     ],
     howEyebrow: "Cómo trabajo",
     howTitle: "De la incidencia al sistema funcionando, sin sorpresas",
@@ -358,29 +403,34 @@ const DATA: Record<
     faqEyebrow: "Preguntas frecuentes",
     faqTitle: "Respuestas rápidas",
     faqs: [
-      { question: "¿Cómo arrancamos una conversación?", answer: "Por LinkedIn o correo contándome el rol o incidencia a resolver. Reviso el contexto y respondo con claridad." },
+      { question: "¿Cómo arrancamos una conversación?", answer: "Por WhatsApp, correo o LinkedIn, contándome el rol o incidencia a resolver. Reviso el contexto y respondo con claridad." },
       { question: "¿En qué idiomas podés operar?", answer: "Español y Portugués fluidos, e Inglés intermedio para documentación y soporte técnico." },
       { question: "¿Qué recibo al final de una mejora o automatización?", answer: "Flujos funcionando, documentación clara y métricas o tableros para sostener la operación." },
-      { question: "¿Puedo ver tu CV y proyectos reales?", answer: "Sí: abre el CV embebido desde la barra superior o revisa los repositorios en la sección Proyectos." },
+      { question: "¿Puedo ver tu CV y proyectos reales?", answer: "Sí: abrí el CV embebido desde la barra superior o revisa los repositorios en la sección Proyectos." },
     ],
-    chatEyebrow: "Habla con mi CV (IA)",
-    chatTitle: "Pregunta lo que quieras sobre mi perfil",
-    chatGreeting: "Hola, soy el asistente de CV de Moroni. Respondo breve por defecto o amplio si pides detalles.",
-    chatPlaceholder: "Ej: ¿Sos brasileño?, ¿Cuándo nació?, ¿Cuáles son sus valores?...",
+    chatEyebrow: "Hablá con mi CV (IA)",
+    chatTitle: "Preguntá lo que quieras sobre mi perfil",
+    chatGreeting: "Hola, soy el asistente de CV de Moroni. Respondo breve por defecto o amplio si pedís detalles.",
+    chatPlaceholder: "Ej: ¿Es brasileño?, ¿Cuándo nació?, ¿Cuáles son sus valores?...",
     chatSend: "Preguntar",
-    suggested: ["¿Sos brasileño?", "¿Cuándo nació?", "¿Cuáles son sus valores?", "Logros en detalle"],
+    suggested: ["¿Es brasileño?", "¿Cuándo nació?", "¿Cuáles son sus valores?", "Logros en detalle"],
     ctaBadge: "Disponible para nuevas oportunidades",
     ctaTitlePrefix: "¿Hay un proceso que hoy te ",
     ctaTitleAccent: "frena",
     ctaDesc: "Conversemos sobre soporte técnico, administración de sistemas, automatización o tu próximo equipo.",
     ctaLinkedin: "Escribime por LinkedIn ↗",
     ctaCv: "Ver CV embebido",
+    ctaEmail: "Escribime un email",
+    ctaWhatsapp: "WhatsApp ↗",
+    footerTitlePrefix: "Soporte, estrategia e ",
+    footerTitleAccent: "innovación.",
     footerTagline: "Explorando soporte técnico, sistemas, datos e IA para construir operaciones confiables.",
     footerNavTitle: "Navegación",
     modalCvTitle: "CV Embebido — Moroni Silva",
     close: "Cerrar ✕",
     openPdf: "Abrir PDF ↗",
     tabPdf: "Visor PDF",
+    pdfFallback: "¿No carga? Abrí la versión de respaldo",
     tabSummary: "Resumen",
   },
   en: {
@@ -392,6 +442,7 @@ const DATA: Record<
       process: "How I work",
       faq: "FAQ",
       chat: "AI CV",
+      closeBtn: "CLOSE",
       menuBtn: "MENU",
       menuTitle: "Dropdown navigation",
       viewCv: "View CV",
@@ -404,6 +455,8 @@ const DATA: Record<
     heroSubtitle: "Moroni Silva • Technical Support Engineer & System Administrator (PT / ES / EN).",
     btnCv: "View Embedded CV",
     btnLinkedin: "LinkedIn",
+    btnEmail: "Email",
+    btnWhatsapp: "WhatsApp",
     copyEmail: "Copy email",
     copyPhone: "Copy phone",
     copied: "Copied!",
@@ -420,15 +473,17 @@ const DATA: Record<
     projectsTitle: "Systems and apps already running",
     searchPlaceholder: "Search by stack or keyword (Python, Flask, ServiceNow, CS104)...",
     filterAll: "All",
+    filterLabels: { "Academic Apps": "Academic apps", "AI & Automation": "AI & automation", "Operations & Support": "Support & operations" },
+    caseLabels: { challenge: "Challenge", solution: "What I did", result: "Result" },
     viewDetails: "View details →",
     repoLink: "GitHub ↗",
     projects: [
-      { id: "agrodose", title: "AgroDose Calculator", period: "Academic", category: "Academic Apps", categoryLabel: "Academic App", summary: "Fertilizer calculator with structured logic.", impact: "Applies input validation and rules.", stack: ["Logic", "Validation"], githubUrl: "https://github.com/moronikassio-prog/fertilizer-calculator.git", highlights: ["Input validation.", "On GitHub."] },
-      { id: "api-pulse", title: "API Pulse Reader (CS104)", period: "CS104", category: "Academic Apps", categoryLabel: "Academic App", summary: "Reads and revises API responses in Python.", impact: "JSON debugging and review.", stack: ["Python", "APIs", "JSON"], githubUrl: "https://github.com/Ensign-College/cs104-7-5-reading-and-revising-an-api-pythonAPI-moronikassio-prog.git", highlights: ["API consumption.", "Code review."] },
-      { id: "flask-quiz", title: "Flask Route Quiz Engine", period: "CS104", category: "Academic Apps", categoryLabel: "Academic App", summary: "Flask web app for HTTP routing and quiz flow.", impact: "Connects routes with quiz logic.", stack: ["Python", "Flask"], githubUrl: "https://github.com/Ensign-College/cs104-7-3-flask-routing-quiz-codespace-pythonAPI-moronikassio-prog.git", highlights: ["Flask routes.", "Codespaces / GitHub."] },
-      { id: "ledgerflow", title: "LedgerFlow Python", period: "CS104", category: "Academic Apps", categoryLabel: "Academic App", summary: "Tracks entries and balances in Python.", impact: "Clean ledger tracking.", stack: ["Python", "Finance"], githubUrl: "https://github.com/Ensign-College/cs104-5-5-tracking-finances-python-tracking-finances-starter-moronikassio-prog.git", highlights: ["Accurate totals.", "Clear structure."] },
-      { id: "cognizant-auto", title: "Dashboards & Automations", period: "Cognizant", category: "AI & Automation", categoryLabel: "AI & Automation", summary: "Dashboards and automations for multilingual ServiceNow support.", impact: "-35% ramp-up & +18% CSAT.", stack: ["ServiceNow", "Excel + AI"], githubUrl: GITHUB_PROFILE_URL, highlights: ["60+ resets in <1h.", "KB updates."] },
-      { id: "seta-ops", title: "Customs & Ticket Workflows", period: "SETA", category: "Operations & Support", categoryLabel: "Support & Ops", summary: "Customs billing and ticket workflows for Shopify.", impact: "1,000+ invoices in 4 days.", stack: ["Shopify", "Workflows"], githubUrl: GITHUB_PROFILE_URL, highlights: ["+15% efficiency.", "Lower costs."] },
+      { id: "agrodose", title: "AgroDose Calculator", period: "Academic", category: "Academic Apps", categoryLabel: "Academic app", summary: "Calculator that estimates fertilizer doses with structured logic.", impact: "Input validation and conditional rules.", stack: ["Python", "Logic", "Validation"], githubUrl: "https://github.com/moronikassio-prog/fertilizer-calculator", caseStudy: { challenge: "Working out fertilizer doses by hand is slow and error-prone.", solution: "Built a calculator that asks for the inputs, validates each one and applies conditional rules to return the estimated dose.", result: "Consistent results with no manual math, and the code versioned on GitHub." } },
+      { id: "api-pulse", title: "API Pulse Reader (CS104)", period: "CS104", category: "Academic Apps", categoryLabel: "Academic app", summary: "Reads and reviews API responses in Python.", impact: "JSON debugging and analysis.", stack: ["Python", "APIs", "JSON"], githubUrl: "https://github.com/Ensign-College/cs104-7-5-reading-and-revising-an-api-pythonAPI-moronikassio-prog", caseStudy: { challenge: "API responses arrive as raw JSON that is hard to read and debug.", solution: "Wrote a Python script that calls the API, walks the JSON and pulls out only the useful data, then revised the code for clarity.", result: "Readable data and a practical base for spotting integration errors." } },
+      { id: "flask-quiz", title: "Flask Route Quiz Engine (CS104)", period: "CS104", category: "Academic Apps", categoryLabel: "Academic app", summary: "Flask web app with HTTP routes and an interactive quiz.", impact: "Connects a Flask backend with flow logic.", stack: ["Python", "Flask"], githubUrl: "https://github.com/Ensign-College/cs104-7-3-flask-routing-quiz-codespace-pythonAPI-moronikassio-prog", caseStudy: { challenge: "Understanding how a web app connects each HTTP route to the logic behind it.", solution: "Built a Flask app in GitHub Codespaces with one route for each step of the quiz.", result: "A complete, working web flow: question, answer and result." } },
+      { id: "ledgerflow", title: "LedgerFlow Python (CS104)", period: "CS104", category: "Academic Apps", categoryLabel: "Academic app", summary: "Records transactions and calculates balances in Python.", impact: "Clear balance tracking.", stack: ["Python", "Finance"], githubUrl: "https://github.com/Ensign-College/cs104-5-5-tracking-finances-python-tracking-finances-starter-moronikassio-prog", caseStudy: { challenge: "Tracking income and expenses without a tool leads to balances that don't add up.", solution: "Programmed a Python ledger that stores every transaction and recalculates the running balance.", result: "Accurate balances and a clear structure that is easy to extend." } },
+      { id: "cognizant-auto", title: "Dashboards & Automations", period: "Cognizant", category: "AI & Automation", categoryLabel: "AI & automation", summary: "Dashboards and automations for multilingual ServiceNow support.", impact: "-35% ramp-up time and +18% CSAT.", stack: ["ServiceNow", "Excel + AI"], caseStudy: { challenge: "New analysts took too long to resolve incidents on their own in three languages (PT/ES/EN) in ServiceNow.", solution: "Created dashboards and automations with Excel + AI and updated the knowledge base with the most frequent incidents.", result: "-35% analyst ramp-up time, +18% customer satisfaction and 60+ password resets in under an hour." } },
+      { id: "seta-ops", title: "Customs & Ticket Workflows", period: "SETA", category: "Operations & Support", categoryLabel: "Support & operations", summary: "Customs invoicing and ticket handling for Shopify stores.", impact: "1,000+ invoices in 4 days.", stack: ["Shopify", "Workflows"], caseStudy: { challenge: "A large backlog of customs invoices for Shopify stores, with the risk of paying import fees.", solution: "Organized invoice processing, streamlined the ticket workflow and planned the team's tasks.", result: "1,000+ invoices processed in 4 days with no extra fees, and +15% ticket-handling efficiency." } },
     ],
     profileEyebrow: "Profile",
     profileTitle: "Background, education & experience",
@@ -449,16 +504,16 @@ const DATA: Record<
     ],
     educationTitle: "Education & Certifications",
     education: [
-      { title: "Bachelor's of Information Technology", institution: "BYU-Pathway Worldwide – Ensign College", period: "2026 – Present", location: "USA" },
-      { title: "Salesforce Admin, IT Support, AI Agents & Excel + AI", institution: "Udemy", period: "2024 – 2026", location: "Buenos Aires" },
+      { title: "Bachelor of Information Technology", institution: "BYU-Pathway Worldwide – Ensign College", period: "2026 – Present", location: "USA" },
+      { title: "Certifications: Salesforce Admin, IT Support, AI Agents & Excel + AI", institution: "Udemy", period: "2024 – 2026", location: "Buenos Aires" },
       { title: "Multimedia Technician", institution: "ETE Cícero Dias", period: "2017 – 2020", location: "Recife, Brazil" },
-      { title: "IT & Technical Support", institution: "EnNET", period: "2015 – 2017", location: "Pernambuco, Brazil" },
+      { title: "IT & Technical Support Professional", institution: "EnNET", period: "2015 – 2017", location: "Pernambuco, Brazil" },
     ],
     experienceTitle: "Professional Experience",
     experience: [
       { role: "Programmer Analyst – Help Desk Agent", company: "Cognizant", period: "Sep 2024 – Sep 2026", location: "CABA, Argentina", description: "60+ password resets in <1h on ServiceNow, +18% CSAT, and -35% ramp-up via dashboards/automations.", tags: ["ServiceNow", "Dashboards", "Automation"] },
       { role: "Customer Service & Technical Support", company: "SETA", period: "Jan 2024 – Jul 2024", location: "Pernambuco, Brazil", description: "1,000+ customs invoices in 4 days for Shopify stores and +15% ticket efficiency.", tags: ["Shopify", "Customs Ops", "Tickets"] },
-      { role: "Retail Operations & Event Marketing", company: "Só Motor Brazil", period: "Aug 2023 – Jan 2024", location: "Pernambuco, Brazil", description: "Store and event operations (Autonor 2023, 50+ attendees).", tags: ["Operations", "Events"] },
+      { role: "Brand Ambassador", company: "Só Motor Brazil", period: "Aug 2023 – Jan 2024", location: "Pernambuco, Brazil", description: "Store and event operations (Autonor 2023, 50+ attendees).", tags: ["Operations", "Events"] },
       { role: "Full-time Missionary & Team Leader", company: "The Church of Jesus Christ of Latter-day Saints", period: "Jun 2021 – Jun 2023", location: "Brazil & Argentina", description: "Led teams up to 50 members with +20% KPI performance.", tags: ["Leadership", "KPIs"] },
     ],
     howEyebrow: "How I work",
@@ -472,7 +527,7 @@ const DATA: Record<
     faqEyebrow: "FAQ",
     faqTitle: "Quick answers",
     faqs: [
-      { question: "How do we start?", answer: "Message me on LinkedIn or email with the role or problem. I review context and reply clearly." },
+      { question: "How do we start?", answer: "Message me on WhatsApp, email or LinkedIn with the role or problem. I review context and reply clearly." },
       { question: "Which languages do you support?", answer: "Fluent Portuguese and Spanish, plus intermediate English for docs and support." },
       { question: "What is delivered at the end?", answer: "Working workflows, clear documentation, and metrics or dashboards." },
       { question: "Can I see your CV and real work?", answer: "Yes: open the embedded CV from the top bar or check the GitHub links under Projects." },
@@ -489,12 +544,17 @@ const DATA: Record<
     ctaDesc: "Let's talk about technical support, systems administration, automation, or your next team.",
     ctaLinkedin: "Message on LinkedIn ↗",
     ctaCv: "View Embedded CV",
+    ctaEmail: "Send me an email",
+    ctaWhatsapp: "WhatsApp ↗",
+    footerTitlePrefix: "Support, strategy & ",
+    footerTitleAccent: "innovation.",
     footerTagline: "Exploring support, systems, data, and AI to build reliable operations.",
     footerNavTitle: "Navigation",
     modalCvTitle: "Embedded CV — Moroni Silva",
     close: "Close ✕",
     openPdf: "Open PDF ↗",
     tabPdf: "PDF Viewer",
+    pdfFallback: "Not loading? Open the backup version",
     tabSummary: "Summary",
   },
   pt: {
@@ -506,6 +566,7 @@ const DATA: Record<
       process: "Como trabalho",
       faq: "FAQ",
       chat: "CV IA",
+      closeBtn: "FECHAR",
       menuBtn: "MENU",
       menuTitle: "Navegação suspensa",
       viewCv: "Ver CV",
@@ -515,9 +576,11 @@ const DATA: Record<
     heroTitlePrefix: "Resolvo incidentes e ",
     heroTitleAccent: "automatizo processos",
     heroTitleSuffix: " que escalam sua operação.",
-    heroSubtitle: "Moroni Silva • Technical Support Engineer & System Administrator (PT / ES / EN).",
+    heroSubtitle: "Moroni Silva • Engenheiro de Suporte Técnico e Administrador de Sistemas (PT / ES / EN).",
     btnCv: "Ver CV embutido",
     btnLinkedin: "LinkedIn",
+    btnEmail: "E-mail",
+    btnWhatsapp: "WhatsApp",
     copyEmail: "Copiar e-mail",
     copyPhone: "Copiar telefone",
     copied: "Copiado!",
@@ -534,15 +597,17 @@ const DATA: Record<
     projectsTitle: "Sistemas e apps já funcionando",
     searchPlaceholder: "Buscar por stack ou palavra-chave (Python, Flask, ServiceNow, CS104)...",
     filterAll: "Todos",
+    filterLabels: { "Academic Apps": "Apps acadêmicos", "AI & Automation": "IA e automação", "Operations & Support": "Suporte e operações" },
+    caseLabels: { challenge: "Desafio", solution: "O que fiz", result: "Resultado" },
     viewDetails: "Ver detalhes →",
     repoLink: "GitHub ↗",
     projects: [
-      { id: "agrodose", title: "AgroDose Calculator", period: "Acadêmico", category: "Academic Apps", categoryLabel: "App Acadêmico", summary: "Calculadora prática para fertilizantes com lógica estruturada.", impact: "Aplica validações e regras.", stack: ["Logic", "Validation"], githubUrl: "https://github.com/moronikassio-prog/fertilizer-calculator.git", highlights: ["Validação de entradas.", "No GitHub."] },
-      { id: "api-pulse", title: "API Pulse Reader (CS104)", period: "CS104", category: "Academic Apps", categoryLabel: "App Acadêmico", summary: "Leitura e revisão de respostas de API em Python.", impact: "Depuração JSON.", stack: ["Python", "APIs", "JSON"], githubUrl: "https://github.com/Ensign-College/cs104-7-5-reading-and-revising-an-api-pythonAPI-moronikassio-prog.git", highlights: ["Consumo de APIs.", "Revisão de código."] },
-      { id: "flask-quiz", title: "Flask Route Quiz Engine", period: "CS104", category: "Academic Apps", categoryLabel: "App Acadêmico", summary: "App web com Flask para rotas HTTP e quiz.", impact: "Integra rotas e lógica.", stack: ["Python", "Flask"], githubUrl: "https://github.com/Ensign-College/cs104-7-3-flask-routing-quiz-codespace-pythonAPI-moronikassio-prog.git", highlights: ["Rotas Flask.", "Codespaces / GitHub."] },
-      { id: "ledgerflow", title: "LedgerFlow Python", period: "CS104", category: "Academic Apps", categoryLabel: "App Acadêmico", summary: "Acompanhamento de lançamentos e saldos em Python.", impact: "Controle claro de saldo.", stack: ["Python", "Finance"], githubUrl: "https://github.com/Ensign-College/cs104-5-5-tracking-finances-python-tracking-finances-starter-moronikassio-prog.git", highlights: ["Totais precisos.", "Estrutura limpa."] },
-      { id: "cognizant-auto", title: "Dashboards & Automations", period: "Cognizant", category: "AI & Automation", categoryLabel: "IA & Automação", summary: "Dashboards e automações para suporte multilíngue no ServiceNow.", impact: "-35% ramp-up e +18% satisfação.", stack: ["ServiceNow", "Excel + AI"], githubUrl: GITHUB_PROFILE_URL, highlights: ["60+ resets em <1h.", "Base de conhecimento."] },
-      { id: "seta-ops", title: "Customs & Ticket Workflows", period: "SETA", category: "Operations & Support", categoryLabel: "Suporte & Ops", summary: "Fluxos aduaneiros e de chamados para Shopify.", impact: "1.000+ faturas em 4 dias.", stack: ["Shopify", "Workflows"], githubUrl: GITHUB_PROFILE_URL, highlights: ["+15% eficiência.", "Menos custos."] },
+      { id: "agrodose", title: "AgroDose Calculator", period: "Acadêmico", category: "Academic Apps", categoryLabel: "App acadêmico", summary: "Calculadora que estima doses de fertilizante com lógica estruturada.", impact: "Validação de entradas e regras condicionais.", stack: ["Python", "Lógica", "Validação"], githubUrl: "https://github.com/moronikassio-prog/fertilizer-calculator", caseStudy: { challenge: "Calcular à mão quanto fertilizante aplicar é lento e fácil de errar.", solution: "Criei uma calculadora que pede os dados, valida cada entrada e aplica regras condicionais para devolver a dose estimada.", result: "Resultados consistentes, sem contas manuais, e o código versionado no GitHub." } },
+      { id: "api-pulse", title: "API Pulse Reader (CS104)", period: "CS104", category: "Academic Apps", categoryLabel: "App acadêmico", summary: "Leitura e revisão de respostas de API em Python.", impact: "Depuração e análise de JSON.", stack: ["Python", "APIs", "JSON"], githubUrl: "https://github.com/Ensign-College/cs104-7-5-reading-and-revising-an-api-pythonAPI-moronikassio-prog", caseStudy: { challenge: "As respostas de uma API chegam como JSON bruto, difícil de ler e depurar.", solution: "Escrevi um script em Python que consome a API, percorre o JSON e extrai só os dados úteis; depois revisei o código para deixá-lo mais claro.", result: "Dados legíveis e uma base prática para detectar erros em integrações." } },
+      { id: "flask-quiz", title: "Flask Route Quiz Engine (CS104)", period: "CS104", category: "Academic Apps", categoryLabel: "App acadêmico", summary: "App web em Flask com rotas HTTP e um quiz interativo.", impact: "Conecta o backend Flask com a lógica do fluxo.", stack: ["Python", "Flask"], githubUrl: "https://github.com/Ensign-College/cs104-7-3-flask-routing-quiz-codespace-pythonAPI-moronikassio-prog", caseStudy: { challenge: "Entender como um app web conecta cada rota HTTP à lógica por trás dela.", solution: "Desenvolvi no GitHub Codespaces um app em Flask com uma rota para cada etapa do quiz.", result: "Um fluxo web completo e funcionando: pergunta, resposta e resultado." } },
+      { id: "ledgerflow", title: "LedgerFlow Python (CS104)", period: "CS104", category: "Academic Apps", categoryLabel: "App acadêmico", summary: "Registro de lançamentos e cálculo de saldos em Python.", impact: "Controle claro de saldos.", stack: ["Python", "Finanças"], githubUrl: "https://github.com/Ensign-College/cs104-5-5-tracking-finances-python-tracking-finances-starter-moronikassio-prog", caseStudy: { challenge: "Controlar receitas e despesas sem uma ferramenta gera saldos que não fecham.", solution: "Programei em Python um registro que guarda cada lançamento e recalcula o saldo acumulado.", result: "Saldos exatos e uma estrutura clara, fácil de ampliar." } },
+      { id: "cognizant-auto", title: "Dashboards e automações", period: "Cognizant", category: "AI & Automation", categoryLabel: "IA e automação", summary: "Dashboards e automações para suporte multilíngue no ServiceNow.", impact: "-35% no tempo de capacitação e +18% de satisfação.", stack: ["ServiceNow", "Excel + IA"], caseStudy: { challenge: "Analistas novos demoravam para ganhar autonomia na resolução de incidentes em três idiomas (PT/ES/EN) no ServiceNow.", solution: "Criei dashboards e automações com Excel + IA e atualizei a base de conhecimento com os incidentes mais frequentes.", result: "-35% no tempo de capacitação de analistas, +18% de satisfação do cliente e mais de 60 resets de senha em menos de uma hora." } },
+      { id: "seta-ops", title: "Fluxos de aduana e chamados", period: "SETA", category: "Operations & Support", categoryLabel: "Suporte e operações", summary: "Faturamento aduaneiro e gestão de chamados para lojas Shopify.", impact: "1.000+ faturas em 4 dias.", stack: ["Shopify", "Fluxos de trabalho"], caseStudy: { challenge: "Um volume alto de faturas aduaneiras pendentes de lojas Shopify, com risco de pagar taxas de importação.", solution: "Organizei o processamento das faturas, ajustei o fluxo de chamados e planejei as tarefas da equipe.", result: "Mais de 1.000 faturas processadas em 4 dias sem taxas extras e +15% de eficiência na gestão de chamados." } },
     ],
     profileEyebrow: "Perfil",
     profileTitle: "Trajetória, educação e experiência",
@@ -554,26 +619,26 @@ const DATA: Record<
       { label: "Experiência & Liderança", value: "Cognizant (+18% satisfação, -35% ramp-up), SETA (1.000+ faturas aduaneiras em 4 dias, +15% eficiência) e liderança até 50 pessoas." },
       { label: "Vida Pessoal", value: "Português e Espanhol fluentes, Inglês intermediário. Casado há pouco mais de um ano; leitura, tecnologia, futebol e bike." },
     ],
-    skillsEyebrow: "Expertise & Capabilities",
+    skillsEyebrow: "Especialidades",
     skillsTitle: "Habilidades.",
     skillGroups: [
-      { category: "Support & ITSM", items: ["ServiceNow", "PT / ES / EN Help Desk", "Root Cause Analysis", "Knowledge Base", "SLA Handling"] },
-      { category: "Systems & Cloud", items: ["Windows Server", "Active Directory & GPO", "AWS EC2", "Fleet Manager", "Virtualization"] },
-      { category: "Code & Automation", items: ["Python", "Flask & APIs", "Next.js & TypeScript", "SQL", "Excel + AI Dashboards"] },
+      { category: "Suporte e ITSM", items: ["ServiceNow", "Help desk PT / ES / EN", "Análise de causa raiz", "Base de conhecimento", "Gestão de SLA"] },
+      { category: "Sistemas e Cloud", items: ["Windows Server", "Active Directory e GPO", "AWS EC2", "Fleet Manager", "Virtualização"] },
+      { category: "Código e automação", items: ["Python", "Flask e APIs", "Next.js e TypeScript", "SQL", "Dashboards com Excel + IA"] },
     ],
     educationTitle: "Educação e Certificações",
     education: [
-      { title: "Bachelor's of Information Technology", institution: "BYU-Pathway Worldwide – Ensign College", period: "2026 – Atual", location: "EUA" },
-      { title: "Salesforce Admin, IT Support, AI Agents & Excel + AI", institution: "Udemy", period: "2024 – 2026", location: "Buenos Aires" },
-      { title: "Multimedia Technician", institution: "ETE Cícero Dias", period: "2017 – 2020", location: "Recife, Brasil" },
-      { title: "IT & Technical Support", institution: "EnNET", period: "2015 – 2017", location: "Pernambuco, Brasil" },
+      { title: "Bacharelado em Tecnologia da Informação", institution: "BYU-Pathway Worldwide – Ensign College", period: "2026 – Atual", location: "EUA" },
+      { title: "Certificações: Salesforce Admin, Suporte de TI, Agentes de IA e Excel + IA", institution: "Udemy", period: "2024 – 2026", location: "Buenos Aires" },
+      { title: "Técnico em Multimídia", institution: "ETE Cícero Dias", period: "2017 – 2020", location: "Recife, Brasil" },
+      { title: "Profissional de TI e Suporte Técnico", institution: "EnNET", period: "2015 – 2017", location: "Pernambuco, Brasil" },
     ],
     experienceTitle: "Experiência Profissional",
     experience: [
-      { role: "Programmer Analyst – Help Desk Agent", company: "Cognizant", period: "Set 2024 – Set 2026", location: "CABA, Argentina", description: "60+ resets de senha em <1h no ServiceNow, +18% satisfação e -35% ramp-up com dashboards/automações.", tags: ["ServiceNow", "Dashboards", "Automation"] },
-      { role: "Customer Service & Technical Support", company: "SETA", period: "Jan 2024 – Jul 2024", location: "Pernambuco, Brasil", description: "1.000+ faturas aduaneiras em 4 dias para lojas Shopify e +15% de eficiência.", tags: ["Shopify", "Customs Ops", "Tickets"] },
-      { role: "Retail Operations & Event Marketing", company: "Só Motor Brazil", period: "Ago 2023 – Jan 2024", location: "Pernambuco, Brasil", description: "Operação em loja e eventos (Autonor 2023, 50+ participantes).", tags: ["Operations", "Events"] },
-      { role: "Full-time Missionary & Team Leader", company: "The Church of Jesus Christ of Latter-day Saints", period: "Jun 2021 – Jun 2023", location: "Brasil e Argentina", description: "Liderança de até 50 membros e +20% em KPIs.", tags: ["Leadership", "KPIs"] },
+      { role: "Analista Programador – Agente de Help Desk", company: "Cognizant", period: "Set 2024 – Set 2026", location: "CABA, Argentina", description: "60+ resets de senha em <1h no ServiceNow, +18% satisfação e -35% ramp-up com dashboards/automações.", tags: ["ServiceNow", "Dashboards", "Automation"] },
+      { role: "Atendimento ao Cliente e Suporte Técnico", company: "SETA", period: "Jan 2024 – Jul 2024", location: "Pernambuco, Brasil", description: "1.000+ faturas aduaneiras em 4 dias para lojas Shopify e +15% de eficiência.", tags: ["Shopify", "Customs Ops", "Tickets"] },
+      { role: "Embaixador de Marca", company: "Só Motor Brazil", period: "Ago 2023 – Jan 2024", location: "Pernambuco, Brasil", description: "Operação em loja e eventos (Autonor 2023, 50+ participantes).", tags: ["Operations", "Events"] },
+      { role: "Missionário de Tempo Integral e Líder de Equipe", company: "A Igreja de Jesus Cristo dos Santos dos Últimos Dias", period: "Jun 2021 – Jun 2023", location: "Brasil e Argentina", description: "Liderança de até 50 membros e +20% em KPIs.", tags: ["Leadership", "KPIs"] },
     ],
     howEyebrow: "Como trabalho",
     howTitle: "Do chamado ao sistema funcionando, sem surpresas",
@@ -586,7 +651,7 @@ const DATA: Record<
     faqEyebrow: "Perguntas frequentes",
     faqTitle: "Respostas rápidas",
     faqs: [
-      { question: "Como começamos?", answer: "Pelo LinkedIn ou e-mail com a vaga ou problema. Analiso o contexto e respondo com clareza." },
+      { question: "Como começamos?", answer: "Pelo WhatsApp, e-mail ou LinkedIn, com a vaga ou problema. Analiso o contexto e respondo com clareza." },
       { question: "Quais idiomas você atende?", answer: "Português e Espanhol fluentes, e Inglês intermediário para documentação e suporte." },
       { question: "O que é entregue ao final?", answer: "Fluxos funcionando, documentação clara e métricas ou dashboards." },
       { question: "Posso ver seu CV e projetos reais?", answer: "Sim: abra o CV embutido na barra superior ou acesse os links do GitHub em Projetos." },
@@ -603,12 +668,17 @@ const DATA: Record<
     ctaDesc: "Vamos conversar sobre suporte técnico, administração de sistemas, automação ou seu próximo time.",
     ctaLinkedin: "Fale no LinkedIn ↗",
     ctaCv: "Ver CV embutido",
+    ctaEmail: "Me mande um e-mail",
+    ctaWhatsapp: "WhatsApp ↗",
+    footerTitlePrefix: "Suporte, estratégia e ",
+    footerTitleAccent: "inovação.",
     footerTagline: "Explorando suporte, sistemas, dados e IA para construir operações confiáveis.",
     footerNavTitle: "Navegação",
     modalCvTitle: "CV Embutido — Moroni Silva",
     close: "Fechar ✕",
     openPdf: "Abrir PDF ↗",
     tabPdf: "Visor PDF",
+    pdfFallback: "Não carregou? Abra a versão reserva",
     tabSummary: "Resumo",
   },
 };
@@ -735,7 +805,7 @@ export default function PortfolioPage() {
               onClick={() => setMenuOpen((prev) => !prev)}
               className="flex items-center gap-2 rounded-lg border border-[#2d6194] bg-[#0c213a] px-3.5 py-1.5 text-xs font-semibold tracking-wider text-sky-100 transition hover:border-[#4b86c2] hover:bg-[#14355c]"
             >
-              <span>{menuOpen ? "CERRAR" : t.nav.menuBtn}</span>
+              <span>{menuOpen ? t.nav.closeBtn : t.nav.menuBtn}</span>
               <span className="text-sm leading-none text-sky-300">{menuOpen ? "✕" : "☰"}</span>
             </button>
           </div>
@@ -755,7 +825,11 @@ export default function PortfolioPage() {
                     {t.nav.menuTitle}
                   </p>
                   <p className="text-xs text-slate-400">
-                    {CONTACT_EMAIL} • {CONTACT_PHONE}
+                    <a href={emailUrl(lang)} className="hover:text-sky-300">{CONTACT_EMAIL}</a>
+                    {" • "}
+                    <a href={whatsappUrl(lang)} target="_blank" rel="noreferrer" className="hover:text-sky-300">
+                      {CONTACT_PHONE}
+                    </a>
                   </p>
                 </div>
                 <div className="flex flex-wrap gap-2">
@@ -840,6 +914,20 @@ export default function PortfolioPage() {
                 >
                   {t.btnLinkedin} ↗
                 </a>
+                <a
+                  href={emailUrl(lang)}
+                  className="rounded-xl border border-[#265482] bg-[#0b1f36] px-5 py-2.5 text-sm font-semibold text-sky-200 hover:border-[#3b72a8]"
+                >
+                  ✉ {t.btnEmail}
+                </a>
+                <a
+                  href={whatsappUrl(lang)}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="rounded-xl border border-emerald-500/60 bg-emerald-600/20 px-5 py-2.5 text-sm font-semibold text-emerald-200 hover:border-emerald-400 hover:bg-emerald-600/30"
+                >
+                  {t.btnWhatsapp} ↗
+                </a>
               </div>
 
               <div className="mt-4 flex flex-wrap gap-2">
@@ -901,9 +989,9 @@ export default function PortfolioPage() {
             <div className="flex flex-wrap gap-2">
               {[
                 { key: "ALL", label: t.filterAll },
-                { key: "Academic Apps", label: "Apps" },
-                { key: "AI & Automation", label: "AI & Auto" },
-                { key: "Operations & Support", label: "Ops" },
+                { key: "Academic Apps", label: t.filterLabels["Academic Apps"] },
+                { key: "AI & Automation", label: t.filterLabels["AI & Automation"] },
+                { key: "Operations & Support", label: t.filterLabels["Operations & Support"] },
               ].map((opt) => (
                 <button
                   key={opt.key}
@@ -951,14 +1039,16 @@ export default function PortfolioPage() {
                   >
                     {t.viewDetails}
                   </button>
-                  <a
-                    href={p.githubUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="rounded-lg border border-[#3b72a8] bg-[#163b66] px-3 py-2 text-xs font-semibold text-white hover:bg-[#1e4d82]"
-                  >
-                    {t.repoLink}
-                  </a>
+                  {p.githubUrl && (
+                    <a
+                      href={p.githubUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="rounded-lg border border-[#3b72a8] bg-[#163b66] px-3 py-2 text-xs font-semibold text-white hover:bg-[#1e4d82]"
+                    >
+                      {t.repoLink}
+                    </a>
+                  )}
                 </div>
               </div>
             ))}
@@ -1141,6 +1231,20 @@ export default function PortfolioPage() {
             >
               {t.ctaLinkedin}
             </a>
+            <a
+              href={emailUrl(lang)}
+              className="rounded-xl border border-[#244e7a] bg-[#0c213a] px-5 py-2.5 text-sm font-semibold text-sky-200 hover:border-[#3b72a8]"
+            >
+              ✉ {t.ctaEmail}
+            </a>
+            <a
+              href={whatsappUrl(lang)}
+              target="_blank"
+              rel="noreferrer"
+              className="rounded-xl border border-emerald-500/60 bg-emerald-600/20 px-5 py-2.5 text-sm font-semibold text-emerald-200 hover:border-emerald-400 hover:bg-emerald-600/30"
+            >
+              {t.ctaWhatsapp}
+            </a>
             <button
               type="button"
               onClick={() => {
@@ -1164,9 +1268,16 @@ export default function PortfolioPage() {
               <span>MORONI SILVA PORTFOLIO</span>
             </div>
             <h3 className="mt-4 font-serif text-2xl font-bold text-white">
-              Soporte, estrategia e <span className="text-sky-300">innovación.</span>
+              {t.footerTitlePrefix}
+              <span className="text-sky-300">{t.footerTitleAccent}</span>
             </h3>
             <p className="mt-2 max-w-md text-sm text-slate-400">{t.footerTagline}</p>
+            <div className="mt-4 flex flex-wrap gap-3 text-sm">
+              <a href={emailUrl(lang)} className="text-slate-300 hover:text-sky-300">✉ {CONTACT_EMAIL}</a>
+              <a href={whatsappUrl(lang)} target="_blank" rel="noreferrer" className="text-emerald-300 hover:text-emerald-200">
+                WhatsApp {CONTACT_PHONE}
+              </a>
+            </div>
           </div>
           <div>
             <p className="text-xs font-semibold uppercase tracking-wider text-sky-300">{t.footerNavTitle}</p>
@@ -1212,7 +1323,7 @@ export default function PortfolioPage() {
                 <div className="space-y-2">
                   {pdfSrc !== FALLBACK_CV_PDF_SRC && (
                     <button type="button" onClick={() => setPdfSrc(FALLBACK_CV_PDF_SRC)} className="text-xs underline text-slate-700">
-                      Usar respaldo /cv-moroni-silva.pdf
+                      {t.pdfFallback}
                     </button>
                   )}
                   <div className="h-[62vh] overflow-hidden rounded-xl border border-slate-300 bg-white">
@@ -1249,16 +1360,21 @@ export default function PortfolioPage() {
             </div>
             <p className="mt-3 text-sm text-slate-300">{activeProject.summary}</p>
             <p className="mt-3 rounded-xl border border-[#244e7a] bg-[#0c213a] p-3 text-xs text-sky-200">{activeProject.impact}</p>
-            <ul className="mt-4 space-y-1.5 text-sm text-slate-200">
-              {activeProject.highlights.map((h) => (
-                <li key={h}>• {h}</li>
+            <dl className="mt-4 space-y-3 text-sm">
+              {(["challenge", "solution", "result"] as const).map((k) => (
+                <div key={k}>
+                  <dt className="text-xs font-bold uppercase tracking-wide text-sky-300">{t.caseLabels[k]}</dt>
+                  <dd className="mt-1 leading-relaxed text-slate-200">{activeProject.caseStudy[k]}</dd>
+                </div>
               ))}
-            </ul>
-            <div className="mt-5 flex justify-end border-t border-[#1a395c] pt-4">
-              <a href={activeProject.githubUrl} target="_blank" rel="noreferrer" className="rounded-lg border border-[#3b72a8] bg-[#163b66] px-4 py-2 text-xs font-semibold text-white">
-                {t.repoLink}
-              </a>
-            </div>
+            </dl>
+            {activeProject.githubUrl && (
+              <div className="mt-5 flex justify-end border-t border-[#1a395c] pt-4">
+                <a href={activeProject.githubUrl} target="_blank" rel="noreferrer" className="rounded-lg border border-[#3b72a8] bg-[#163b66] px-4 py-2 text-xs font-semibold text-white">
+                  {t.repoLink}
+                </a>
+              </div>
+            )}
           </div>
         </div>
       )}

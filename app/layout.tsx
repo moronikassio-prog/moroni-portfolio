@@ -13,8 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Moroni Silva | Technical Support Engineer & System Administrator",
-  description: "Portfolio, projects, embedded CV, and AI CV assistant.",
+  title: "Moroni Silva | Ingeniero de Soporte Técnico y Administrador de Sistemas",
+  description:
+    "Portafolio de Moroni Silva: soporte técnico, sistemas y automatización. Proyectos, CV y asistente de CV.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
