@@ -540,4 +540,728 @@ const DATA: Record<
       { id: "agrodose", title: "AgroDose Calculator", period: "Acadêmico", category: "Academic Apps", categoryLabel: "App Acadêmico", summary: "Calculadora prática para fertilizantes com lógica estruturada.", impact: "Aplica validações e regras.", stack: ["Logic", "Validation"], githubUrl: "https://github.com/moronikassio-prog/fertilizer-calculator.git", highlights: ["Validação de entradas.", "No GitHub."] },
       { id: "api-pulse", title: "API Pulse Reader (CS104)", period: "CS104", category: "Academic Apps", categoryLabel: "App Acadêmico", summary: "Leitura e revisão de respostas de API em Python.", impact: "Depuração JSON.", stack: ["Python", "APIs", "JSON"], githubUrl: "https://github.com/Ensign-College/cs104-7-5-reading-and-revising-an-api-pythonAPI-moronikassio-prog.git", highlights: ["Consumo de APIs.", "Revisão de código."] },
       { id: "flask-quiz", title: "Flask Route Quiz Engine", period: "CS104", category: "Academic Apps", categoryLabel: "App Acadêmico", summary: "App web com Flask para rotas HTTP e quiz.", impact: "Integra rotas e lógica.", stack: ["Python", "Flask"], githubUrl: "https://github.com/Ensign-College/cs104-7-3-flask-routing-quiz-codespace-pythonAPI-moronikassio-prog.git", highlights: ["Rotas Flask.", "Codespaces / GitHub."] },
-      { id: "ledgerflow", title: "LedgerFlow Python", period: "CS104", category: "Academic Apps", categoryLabel: "App Acadêmico", summary: "Acompanhamento de lançamentos e saldos em Python.", impact: "Controle claro de saldo.", stack: ["Python", "Finance"], githubUrl: "
+      { id: "ledgerflow", title: "LedgerFlow Python", period: "CS104", category: "Academic Apps", categoryLabel: "App Acadêmico", summary: "Acompanhamento de lançamentos e saldos em Python.", impact: "Controle claro de saldo.", stack: ["Python", "Finance"], githubUrl: "https://github.com/Ensign-College/cs104-5-5-tracking-finances-python-tracking-finances-starter-moronikassio-prog.git", highlights: ["Totais precisos.", "Estrutura limpa."] },
+      { id: "cognizant-auto", title: "Dashboards & Automations", period: "Cognizant", category: "AI & Automation", categoryLabel: "IA & Automação", summary: "Dashboards e automações para suporte multilíngue no ServiceNow.", impact: "-35% ramp-up e +18% satisfação.", stack: ["ServiceNow", "Excel + AI"], githubUrl: GITHUB_PROFILE_URL, highlights: ["60+ resets em <1h.", "Base de conhecimento."] },
+      { id: "seta-ops", title: "Customs & Ticket Workflows", period: "SETA", category: "Operations & Support", categoryLabel: "Suporte & Ops", summary: "Fluxos aduaneiros e de chamados para Shopify.", impact: "1.000+ faturas em 4 dias.", stack: ["Shopify", "Workflows"], githubUrl: GITHUB_PROFILE_URL, highlights: ["+15% eficiência.", "Menos custos."] },
+    ],
+    profileEyebrow: "Perfil",
+    profileTitle: "Trajetória, educação e experiência",
+    aboutIntro:
+      "Analista de suporte técnico e operações com 2 anos na Cognizant atuando com incidentes multilíngues (PT/ES/EN), base de conhecimento e dashboards/automações (-35% ramp-up). Guiado por obediência, respeito, honestidade, amabilidade, paciência e sinceridade.",
+    aboutBlocks: [
+      { label: "Educação & Futuro", value: "ETE Cícero Dias (Recife, Brasil), BYU-Pathway Worldwide / Ensign College (IT), Udemy e EnNET. Meta: MBA e PhD." },
+      { label: "Suporte & Cloud", value: "ServiceNow, Windows Server / Active Directory, AWS EC2 & Fleet Manager, Python, Flask, SQL e fluxos com IA." },
+      { label: "Experiência & Liderança", value: "Cognizant (+18% satisfação, -35% ramp-up), SETA (1.000+ faturas aduaneiras em 4 dias, +15% eficiência) e liderança até 50 pessoas." },
+      { label: "Vida Pessoal", value: "Português e Espanhol fluentes, Inglês intermediário. Casado há pouco mais de um ano; leitura, tecnologia, futebol e bike." },
+    ],
+    skillsEyebrow: "Expertise & Capabilities",
+    skillsTitle: "Habilidades.",
+    skillGroups: [
+      { category: "Support & ITSM", items: ["ServiceNow", "PT / ES / EN Help Desk", "Root Cause Analysis", "Knowledge Base", "SLA Handling"] },
+      { category: "Systems & Cloud", items: ["Windows Server", "Active Directory & GPO", "AWS EC2", "Fleet Manager", "Virtualization"] },
+      { category: "Code & Automation", items: ["Python", "Flask & APIs", "Next.js & TypeScript", "SQL", "Excel + AI Dashboards"] },
+    ],
+    educationTitle: "Educação e Certificações",
+    education: [
+      { title: "Bachelor's of Information Technology", institution: "BYU-Pathway Worldwide – Ensign College", period: "2026 – Atual", location: "EUA" },
+      { title: "Salesforce Admin, IT Support, AI Agents & Excel + AI", institution: "Udemy", period: "2024 – 2026", location: "Buenos Aires" },
+      { title: "Multimedia Technician", institution: "ETE Cícero Dias", period: "2017 – 2020", location: "Recife, Brasil" },
+      { title: "IT & Technical Support", institution: "EnNET", period: "2015 – 2017", location: "Pernambuco, Brasil" },
+    ],
+    experienceTitle: "Experiência Profissional",
+    experience: [
+      { role: "Programmer Analyst – Help Desk Agent", company: "Cognizant", period: "Set 2024 – Set 2026", location: "CABA, Argentina", description: "60+ resets de senha em <1h no ServiceNow, +18% satisfação e -35% ramp-up com dashboards/automações.", tags: ["ServiceNow", "Dashboards", "Automation"] },
+      { role: "Customer Service & Technical Support", company: "SETA", period: "Jan 2024 – Jul 2024", location: "Pernambuco, Brasil", description: "1.000+ faturas aduaneiras em 4 dias para lojas Shopify e +15% de eficiência.", tags: ["Shopify", "Customs Ops", "Tickets"] },
+      { role: "Retail Operations & Event Marketing", company: "Só Motor Brazil", period: "Ago 2023 – Jan 2024", location: "Pernambuco, Brasil", description: "Operação em loja e eventos (Autonor 2023, 50+ participantes).", tags: ["Operations", "Events"] },
+      { role: "Full-time Missionary & Team Leader", company: "The Church of Jesus Christ of Latter-day Saints", period: "Jun 2021 – Jun 2023", location: "Brasil e Argentina", description: "Liderança de até 50 membros e +20% em KPIs.", tags: ["Leadership", "KPIs"] },
+    ],
+    howEyebrow: "Como trabalho",
+    howTitle: "Do chamado ao sistema funcionando, sem surpresas",
+    howSteps: [
+      { num: "1", title: "Diagnóstico", desc: "Analiso fluxo real, logs, chamados e gargalos antes de alterar algo." },
+      { num: "2", title: "Escopo", desc: "Alinho prioridades, documentação e métricas esperadas." },
+      { num: "3", title: "Execução", desc: "Configuro, automatizo ou desenvolvo em etapas verificáveis." },
+      { num: "4", title: "Entrega", desc: "Entrego base de conhecimento, dashboards e acompanhamento." },
+    ],
+    faqEyebrow: "Perguntas frequentes",
+    faqTitle: "Respostas rápidas",
+    faqs: [
+      { question: "Como começamos?", answer: "Pelo LinkedIn ou e-mail com a vaga ou problema. Analiso o contexto e respondo com clareza." },
+      { question: "Quais idiomas você atende?", answer: "Português e Espanhol fluentes, e Inglês intermediário para documentação e suporte." },
+      { question: "O que é entregue ao final?", answer: "Fluxos funcionando, documentação clara e métricas ou dashboards." },
+      { question: "Posso ver seu CV e projetos reais?", answer: "Sim: abra o CV embutido na barra superior ou acesse os links do GitHub em Projetos." },
+    ],
+    chatEyebrow: "Fale com meu CV (IA)",
+    chatTitle: "Pergunte o que quiser sobre meu perfil",
+    chatGreeting: "Olá, sou o assistente de CV do Moroni. Resposta curta por padrão; peça detalhes se quiser.",
+    chatPlaceholder: "Ex: É brasileiro?, Quando nasceu?, Quais são seus valores?...",
+    chatSend: "Perguntar",
+    suggested: ["É brasileiro?", "Quando nasceu?", "Quais são seus valores?", "Conquistas em detalhes"],
+    ctaBadge: "Disponível para novas oportunidades",
+    ctaTitlePrefix: "Existe um processo que hoje te ",
+    ctaTitleAccent: "trava",
+    ctaDesc: "Vamos conversar sobre suporte técnico, administração de sistemas, automação ou seu próximo time.",
+    ctaLinkedin: "Fale no LinkedIn ↗",
+    ctaCv: "Ver CV embutido",
+    footerTagline: "Explorando suporte, sistemas, dados e IA para construir operações confiáveis.",
+    footerNavTitle: "Navegação",
+    modalCvTitle: "CV Embutido — Moroni Silva",
+    close: "Fechar ✕",
+    openPdf: "Abrir PDF ↗",
+    tabPdf: "Visor PDF",
+    tabSummary: "Resumo",
+  },
+};
+
+export default function PortfolioPage() {
+  const [lang, setLang] = useState<Lang>("es");
+  const t = DATA[lang];
+  const typed = useTypewriter(TYPING_KEYWORDS);
+
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [selectedCategory, setSelectedCategory] = useState<string>("ALL");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
+  const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
+
+  const [isCvOpen, setIsCvOpen] = useState(false);
+  const [cvTab, setCvTab] = useState<"pdf" | "summary">("pdf");
+  const [pdfSrc, setPdfSrc] = useState(CV_PDF_BY_LANG.es);
+  const [copied, setCopied] = useState<"email" | "phone" | null>(null);
+
+  const [messages, setMessages] = useState<ChatMessage[]>([{ role: "assistant", content: DATA.es.chatGreeting }]);
+  const [input, setInput] = useState("");
+
+  useEffect(() => {
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape") {
+        setMenuOpen(false);
+        setIsCvOpen(false);
+        setActiveProject(null);
+      }
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+
+  function changeLang(next: Lang) {
+    setLang(next);
+    setPdfSrc(CV_PDF_BY_LANG[next]);
+    setMessages((prev) =>
+      prev.length === 1 && prev[0].role === "assistant" ? [{ role: "assistant", content: DATA[next].chatGreeting }] : prev
+    );
+  }
+
+  async function copyValue(val: string, field: "email" | "phone") {
+    try {
+      await navigator.clipboard.writeText(val);
+      setCopied(field);
+      setTimeout(() => setCopied(null), 1800);
+    } catch {
+      setCopied(null);
+    }
+  }
+
+  const categoryCounts = useMemo(() => {
+    const counts: Record<string, number> = { ALL: t.projects.length };
+    for (const p of t.projects) counts[p.category] = (counts[p.category] ?? 0) + 1;
+    return counts;
+  }, [t.projects]);
+
+  const filteredProjects = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return t.projects.filter((p) => {
+      if (selectedCategory !== "ALL" && p.category !== selectedCategory) return false;
+      if (!q) return true;
+      return `${p.title} ${p.summary} ${p.impact} ${p.stack.join(" ")}`.toLowerCase().includes(q);
+    });
+  }, [t.projects, selectedCategory, searchQuery]);
+
+  function sendChat(textOverride?: string) {
+    const q = (textOverride ?? input).trim();
+    if (!q) return;
+    setMessages((prev) => [...prev, { role: "user", content: q }, { role: "assistant", content: generateSmartCvAnswer(q, lang) }]);
+    if (!textOverride) setInput("");
+  }
+
+  const navLinks = [
+    { href: "#top", label: t.nav.home },
+    { href: "#services", label: t.nav.services },
+    { href: "#projects", label: t.nav.projects },
+    { href: "#profile", label: t.nav.profile },
+    { href: "#process", label: t.nav.process },
+    { href: "#faq", label: t.nav.faq },
+    { href: "#chat-cv", label: t.nav.chat },
+  ];
+
+  return (
+    <div id="top" className="min-h-screen bg-[#050811] text-slate-100">
+      <header className="fixed top-0 right-0 left-0 z-50 border-b border-[#224973] bg-[#050811]/90 backdrop-blur-md">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-3.5">
+          <a href="#top" className="flex items-center gap-2.5 font-semibold">
+            <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#2d6194] bg-[#0c213a] text-xs font-bold text-sky-200">
+              &lt;/&gt;
+            </span>
+            <span className="text-sm text-white">Moroni Silva</span>
+          </a>
+
+          <nav className="hidden items-center gap-4 text-xs font-medium text-slate-300 lg:flex">
+            {navLinks.slice(1).map((l) => (
+              <a key={l.href} href={l.href} className="transition hover:text-sky-300">
+                {l.label}
+              </a>
+            ))}
+          </nav>
+
+          <div className="flex items-center gap-2.5">
+            <div className="flex rounded-lg border border-[#224973] bg-[#07111f] p-0.5 text-[11px] font-semibold">
+              {(["en", "es", "pt"] as Lang[]).map((c) => (
+                <button
+                  key={c}
+                  type="button"
+                  onClick={() => changeLang(c)}
+                  className={`rounded-md px-2 py-1 uppercase transition ${
+                    lang === c ? "border border-[#3b72a8] bg-[#163b66] text-white" : "text-slate-300 hover:text-white"
+                  }`}
+                >
+                  {c}
+                </button>
+              ))}
+            </div>
+
+            <button
+              type="button"
+              aria-expanded={menuOpen}
+              onClick={() => setMenuOpen((prev) => !prev)}
+              className="flex items-center gap-2 rounded-lg border border-[#2d6194] bg-[#0c213a] px-3.5 py-1.5 text-xs font-semibold tracking-wider text-sky-100 transition hover:border-[#4b86c2] hover:bg-[#14355c]"
+            >
+              <span>{menuOpen ? "CERRAR" : t.nav.menuBtn}</span>
+              <span className="text-sm leading-none text-sky-300">{menuOpen ? "✕" : "☰"}</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {menuOpen && (
+        <div
+          className="fixed inset-0 z-40 bg-black/75 backdrop-blur-sm transition-opacity"
+          onClick={() => setMenuOpen(false)}
+        >
+          <div className="mx-auto mt-[61px] max-w-6xl px-6" onClick={(e) => e.stopPropagation()}>
+            <div className="rounded-b-3xl border border-t-0 border-[#2d6194] bg-[#07111f]/98 p-6 shadow-[0_24px_60px_rgba(0,0,0,0.75)]">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#1c3d61] pb-4">
+                <div>
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-sky-300">
+                    {t.nav.menuTitle}
+                  </p>
+                  <p className="text-xs text-slate-400">
+                    {CONTACT_EMAIL} • {CONTACT_PHONE}
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMenuOpen(false);
+                      setPdfSrc(CV_PDF_BY_LANG[lang]);
+                      setCvTab("pdf");
+                      setIsCvOpen(true);
+                    }}
+                    className="rounded-lg border border-[#3b72a8] bg-[#163b66] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#1e4d82]"
+                  >
+                    {t.nav.viewCv}
+                  </button>
+                  <a
+                    href={LINKEDIN_URL}
+                    target="_blank"
+                    rel="noreferrer"
+                    onClick={() => setMenuOpen(false)}
+                    className="rounded-lg border border-[#244e7a] bg-[#0c213a] px-3.5 py-1.5 text-xs font-semibold text-sky-200 hover:border-[#3b72a8]"
+                  >
+                    {t.nav.talk} ↗
+                  </a>
+                </div>
+              </div>
+
+              <div className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+                {navLinks.map((l) => (
+                  <a
+                    key={l.href}
+                    href={l.href}
+                    onClick={() => setMenuOpen(false)}
+                    className="flex items-center justify-between rounded-xl border border-[#1b3b5e] bg-[#050c17] px-4 py-3 text-sm font-medium text-slate-100 transition hover:border-[#3b72a8] hover:bg-[#0c213a]"
+                  >
+                    <span>{l.label}</span>
+                    <span className="text-sky-300">→</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      <main className="mx-auto max-w-6xl space-y-12 px-6 pt-24 pb-12">
+        <section className="rounded-3xl border border-[#224973] bg-[#07111f]/95 p-7 sm:p-10">
+          <div className="grid items-center gap-8 lg:grid-cols-[1.35fr_0.65fr]">
+            <div>
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#244e7a] bg-[#0c213a] px-3 py-1 text-xs text-sky-200">
+                <span className="h-2 w-2 rounded-full bg-sky-400" />
+                {t.badge}
+              </div>
+              <h1 className="mt-4 font-serif text-4xl font-bold leading-tight text-white sm:text-5xl">
+                {t.heroTitlePrefix}
+                <span className="text-sky-300">{t.heroTitleAccent}</span>
+                {t.heroTitleSuffix}
+              </h1>
+              <p className="mt-3 text-sm text-slate-300 sm:text-base">{t.heroSubtitle}</p>
+              <div className="mt-3 text-sm font-semibold text-sky-300">
+                <span>&gt; {typed}</span>
+                <span className="ml-0.5 inline-block h-4 w-0.5 animate-pulse bg-sky-300 align-middle" />
+              </div>
+
+              <div className="mt-6 flex flex-wrap gap-3">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setPdfSrc(CV_PDF_BY_LANG[lang]);
+                    setCvTab("pdf");
+                    setIsCvOpen(true);
+                  }}
+                  className="rounded-xl border border-[#3b72a8] bg-[#163b66] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#1e4d82]"
+                >
+                  {t.btnCv}
+                </button>
+                <a
+                  href={LINKEDIN_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="rounded-xl border border-[#265482] bg-[#0b1f36] px-5 py-2.5 text-sm font-semibold text-sky-200 hover:border-[#3b72a8]"
+                >
+                  {t.btnLinkedin} ↗
+                </a>
+              </div>
+
+              <div className="mt-4 flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={() => copyValue(CONTACT_EMAIL, "email")}
+                  className="rounded-lg border border-[#1c3d61] bg-[#050c17] px-3 py-1.5 text-xs text-slate-300 hover:border-[#2d6194]"
+                >
+                  {copied === "email" ? t.copied : `${t.copyEmail} (${CONTACT_EMAIL})`}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => copyValue(CONTACT_PHONE, "phone")}
+                  className="rounded-lg border border-[#1c3d61] bg-[#050c17] px-3 py-1.5 text-xs text-slate-300 hover:border-[#2d6194]"
+                >
+                  {copied === "phone" ? t.copied : `${t.copyPhone} (${CONTACT_PHONE})`}
+                </button>
+              </div>
+            </div>
+
+            <div className="flex justify-center">
+              <div className="h-52 w-52 overflow-hidden rounded-2xl border-2 border-[#2d6194] bg-[#0c213a]">
+                <img src={AVATAR_SRC} alt="Moroni Silva" className="h-full w-full object-cover object-top" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="services" className="scroll-mt-24 rounded-3xl border border-[#1e4269] bg-[#07111f]/90 p-7 sm:p-9">
+          <p className="text-xs font-semibold uppercase tracking-wider text-sky-300">{t.servicesEyebrow}</p>
+          <h2 className="mt-1 font-serif text-3xl font-bold text-white">{t.servicesTitle}</h2>
+          <p className="mt-2 max-w-2xl text-sm text-slate-300">{t.servicesSubtitle}</p>
+
+          <div className="mt-6 grid gap-5 md:grid-cols-2">
+            {t.services.map((s) => (
+              <div key={s.title} className="flex flex-col justify-between rounded-2xl border border-[#1c3d61] bg-[#050c17] p-6">
+                <div>
+                  <h3 className="font-serif text-xl font-bold text-white">{s.title}</h3>
+                  <p className="mt-2 text-sm font-semibold text-sky-300">{s.question}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-300">{s.desc}</p>
+                </div>
+                <a
+                  href={s.href}
+                  className="mt-4 inline-block w-fit border-b border-[#3b72a8] pb-0.5 text-xs font-semibold text-sky-200 hover:text-white"
+                >
+                  {s.ctaLabel} →
+                </a>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section id="projects" className="scroll-mt-24 rounded-3xl border border-[#1e4269] bg-[#07111f]/90 p-7 sm:p-9">
+          <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-wider text-sky-300">{t.projectsEyebrow}</p>
+              <h2 className="mt-1 font-serif text-3xl font-bold text-white">{t.projectsTitle}</h2>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {[
+                { key: "ALL", label: t.filterAll },
+                { key: "Academic Apps", label: "Apps" },
+                { key: "AI & Automation", label: "AI & Auto" },
+                { key: "Operations & Support", label: "Ops" },
+              ].map((opt) => (
+                <button
+                  key={opt.key}
+                  type="button"
+                  onClick={() => setSelectedCategory(opt.key)}
+                  className={`rounded-lg px-3 py-1.5 text-xs font-semibold ${
+                    selectedCategory === opt.key
+                      ? "border border-[#3b72a8] bg-[#163b66] text-white"
+                      : "border border-[#1c3d61] bg-[#050c17] text-slate-300 hover:border-[#2d6194]"
+                  }`}
+                >
+                  {opt.label} <span className="text-sky-300">{categoryCounts[opt.key] ?? 0}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder={t.searchPlaceholder}
+            className="mt-5 w-full rounded-xl border border-[#1e4269] bg-[#050c17] px-4 py-2.5 text-sm text-white placeholder-slate-500 outline-none focus:border-[#3b72a8]"
+          />
+
+          <div className="mt-6 divide-y divide-[#1a395c] rounded-2xl border border-[#1e4269] bg-[#050c17]">
+            {filteredProjects.map((p) => (
+              <div key={p.id} className="flex flex-col justify-between gap-4 p-5 md:flex-row md:items-center">
+                <div className="space-y-1.5">
+                  <div className="flex flex-wrap items-center gap-2 text-xs">
+                    <span className="rounded border border-[#244e7a] bg-[#0c213a] px-2 py-0.5 text-sky-200">
+                      {p.categoryLabel}
+                    </span>
+                    <span className="text-slate-400">{p.period}</span>
+                  </div>
+                  <h3 className="text-lg font-bold text-white">{p.title}</h3>
+                  <p className="text-sm text-slate-300">{p.summary}</p>
+                  <p className="text-xs font-medium text-sky-300">{p.impact}</p>
+                </div>
+                <div className="flex shrink-0 items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setActiveProject(p)}
+                    className="rounded-lg border border-[#1e4269] bg-[#07111f] px-3 py-2 text-xs font-semibold text-sky-200 hover:border-[#3b72a8]"
+                  >
+                    {t.viewDetails}
+                  </button>
+                  <a
+                    href={p.githubUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="rounded-lg border border-[#3b72a8] bg-[#163b66] px-3 py-2 text-xs font-semibold text-white hover:bg-[#1e4d82]"
+                  >
+                    {t.repoLink}
+                  </a>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section id="profile" className="scroll-mt-24 rounded-3xl border border-[#1e4269] bg-[#07111f]/90 p-7 sm:p-9">
+          <p className="text-xs font-semibold uppercase tracking-wider text-sky-300">{t.profileEyebrow}</p>
+          <h2 className="mt-1 font-serif text-3xl font-bold text-white">{t.profileTitle}</h2>
+          <p className="mt-4 text-sm leading-relaxed text-slate-200 sm:text-base">{t.aboutIntro}</p>
+          <div className="mt-6 grid gap-4 border-t border-[#1a395c] pt-6 md:grid-cols-2">
+            {t.aboutBlocks.map((b) => (
+              <div key={b.label} className="rounded-2xl border border-[#1b3b5e] bg-[#050c17] p-4">
+                <h3 className="text-xs font-bold uppercase tracking-wide text-sky-300">{b.label}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-slate-300">{b.value}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section id="skills" className="scroll-mt-24 rounded-3xl border border-[#1e4269] bg-[#07111f]/90 p-7 sm:p-9">
+          <p className="text-xs font-semibold uppercase tracking-wider text-sky-300">{t.skillsEyebrow}</p>
+          <h2 className="mt-1 font-serif text-3xl font-bold text-white">{t.skillsTitle}</h2>
+          <div className="mt-6 grid gap-5 md:grid-cols-3">
+            {t.skillGroups.map((g) => (
+              <div key={g.category} className="rounded-2xl border border-[#1e4269] bg-[#050c17] p-5">
+                <h3 className="text-base font-bold text-white">{g.category}</h3>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {g.items.map((item) => (
+                    <span
+                      key={item}
+                      className="rounded-lg border border-[#224973] bg-[#0b1f36] px-2.5 py-1 text-xs text-sky-100"
+                    >
+                      ✓ {item}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="grid gap-6 lg:grid-cols-2">
+          <div className="rounded-3xl border border-[#1e4269] bg-[#07111f]/90 p-7">
+            <h2 className="font-serif text-2xl font-bold text-white">{t.experienceTitle}</h2>
+            <div className="mt-4 space-y-3">
+              {t.experience.map((e) => (
+                <div key={e.company + e.period} className="rounded-2xl border border-[#1b3b5e] bg-[#050c17] p-4">
+                  <div className="flex justify-between gap-2 text-xs text-sky-300">
+                    <span>{e.company}</span>
+                    <span className="text-slate-400">{e.period}</span>
+                  </div>
+                  <h3 className="mt-1 text-sm font-bold text-white">{e.role}</h3>
+                  <p className="mt-1 text-xs leading-relaxed text-slate-300">{e.description}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="rounded-3xl border border-[#1e4269] bg-[#07111f]/90 p-7">
+            <h2 className="font-serif text-2xl font-bold text-white">{t.educationTitle}</h2>
+            <div className="mt-4 space-y-3">
+              {t.education.map((ed) => (
+                <div key={ed.title + ed.period} className="rounded-2xl border border-[#1b3b5e] bg-[#050c17] p-4">
+                  <div className="flex justify-between gap-2 text-xs text-sky-300">
+                    <span>{ed.institution}</span>
+                    <span className="text-slate-400">{ed.period}</span>
+                  </div>
+                  <h3 className="mt-1 text-sm font-bold text-white">{ed.title}</h3>
+                  <p className="mt-1 text-xs text-slate-400">{ed.location}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="process" className="scroll-mt-24 rounded-3xl border border-[#1e4269] bg-[#07111f]/90 p-7 sm:p-9">
+          <p className="text-xs font-semibold uppercase tracking-wider text-sky-300">{t.howEyebrow}</p>
+          <h2 className="mt-1 font-serif text-3xl font-bold text-white">{t.howTitle}</h2>
+          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {t.howSteps.map((s) => (
+              <div key={s.num} className="rounded-2xl border border-[#1e4269] bg-[#050c17] p-5">
+                <span className="font-serif text-2xl font-bold text-sky-300">{s.num}</span>
+                <h3 className="mt-2 text-base font-bold text-white">{s.title}</h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-slate-300">{s.desc}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section id="faq" className="scroll-mt-24 rounded-3xl border border-[#1e4269] bg-[#07111f]/90 p-7 sm:p-9">
+          <p className="text-xs font-semibold uppercase tracking-wider text-sky-300">{t.faqEyebrow}</p>
+          <h2 className="mt-1 font-serif text-3xl font-bold text-white">{t.faqTitle}</h2>
+          <div className="mt-5 divide-y divide-[#1a395c] border-t border-b border-[#1a395c]">
+            {t.faqs.map((item, idx) => {
+              const isOpen = openFaqIdx === idx;
+              return (
+                <div key={item.question} className="py-4">
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
+                    className="flex w-full items-center justify-between gap-4 text-left text-base font-semibold text-white"
+                  >
+                    <span>{item.question}</span>
+                    <span className="text-xl text-sky-300">{isOpen ? "×" : "+"}</span>
+                  </button>
+                  {isOpen && <p className="mt-2.5 text-sm leading-relaxed text-slate-300">{item.answer}</p>}
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
+        <section id="chat-cv" className="scroll-mt-24 rounded-3xl border border-[#224973] bg-[#07111f]/95 p-7 sm:p-9">
+          <p className="text-xs font-semibold uppercase tracking-wider text-sky-300">{t.chatEyebrow}</p>
+          <h2 className="mt-1 font-serif text-3xl font-bold text-white">{t.chatTitle}</h2>
+          <div className="mt-4 flex flex-wrap gap-2">
+            {t.suggested.map((q) => (
+              <button
+                key={q}
+                type="button"
+                onClick={() => sendChat(q)}
+                className="rounded-full border border-[#224973] bg-[#0b1f36] px-3 py-1 text-xs text-sky-100 hover:border-[#3b72a8]"
+              >
+                {q}
+              </button>
+            ))}
+          </div>
+          <div className="mt-4 max-h-72 space-y-2.5 overflow-y-auto rounded-2xl border border-[#1a395c] bg-[#050a14] p-4">
+            {messages.map((m, i) => (
+              <div key={i} className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}>
+                <div
+                  className={`max-w-xl rounded-2xl px-4 py-2.5 text-sm ${
+                    m.role === "user"
+                      ? "border border-[#3b72a8] bg-[#163b66] text-white"
+                      : "border border-[#1c3d61] bg-[#07111f] text-slate-200"
+                  }`}
+                >
+                  {m.content}
+                </div>
+              </div>
+            ))}
+          </div>
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              sendChat();
+            }}
+            className="mt-3 flex gap-3"
+          >
+            <input
+              type="text"
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              placeholder={t.chatPlaceholder}
+              className="flex-1 rounded-xl border border-[#1e4269] bg-[#050a14] px-4 py-2.5 text-sm text-white outline-none focus:border-[#3b72a8]"
+            />
+            <button
+              type="submit"
+              className="rounded-xl border border-[#3b72a8] bg-[#163b66] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#1e4d82]"
+            >
+              {t.chatSend}
+            </button>
+          </form>
+        </section>
+
+        <section className="rounded-3xl border border-[#224973] bg-[#07111f]/95 p-9 text-center">
+          <p className="text-xs font-medium text-sky-300">• {t.ctaBadge}</p>
+          <h2 className="mt-3 font-serif text-4xl font-bold text-white">
+            {t.ctaTitlePrefix}
+            <span className="text-sky-300">{t.ctaTitleAccent}</span>?
+          </h2>
+          <p className="mx-auto mt-3 max-w-xl text-sm text-slate-300">{t.ctaDesc}</p>
+          <div className="mt-6 flex flex-wrap justify-center gap-3">
+            <a
+              href={LINKEDIN_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="rounded-xl border border-[#3b72a8] bg-[#163b66] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#1e4d82]"
+            >
+              {t.ctaLinkedin}
+            </a>
+            <button
+              type="button"
+              onClick={() => {
+                setPdfSrc(CV_PDF_BY_LANG[lang]);
+                setCvTab("pdf");
+                setIsCvOpen(true);
+              }}
+              className="rounded-xl border border-[#244e7a] bg-[#0c213a] px-5 py-2.5 text-sm font-semibold text-sky-200 hover:border-[#3b72a8]"
+            >
+              {t.ctaCv}
+            </button>
+          </div>
+        </section>
+      </main>
+
+      <footer className="border-t border-[#1e4269] bg-[#050811] py-10">
+        <div className="mx-auto grid max-w-6xl gap-8 px-6 md:grid-cols-[1.2fr_0.8fr]">
+          <div>
+            <div className="flex items-center gap-2 font-bold text-white">
+              <span className="rounded border border-[#2d6194] bg-[#0c213a] px-2 py-0.5 text-xs text-sky-200">&lt;/&gt;</span>
+              <span>MORONI SILVA PORTFOLIO</span>
+            </div>
+            <h3 className="mt-4 font-serif text-2xl font-bold text-white">
+              Soporte, estrategia e <span className="text-sky-300">innovación.</span>
+            </h3>
+            <p className="mt-2 max-w-md text-sm text-slate-400">{t.footerTagline}</p>
+          </div>
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-wider text-sky-300">{t.footerNavTitle}</p>
+            <div className="mt-3 divide-y divide-[#1a395c] border-t border-[#1a395c] text-sm">
+              {navLinks.map((l) => (
+                <a key={l.href} href={l.href} className="block py-2.5 text-slate-300 hover:text-sky-300">
+                  {l.label}
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+      </footer>
+
+      {isCvOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4" onClick={() => setIsCvOpen(false)}>
+          <div className="flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-[#2d6194] bg-[#f5f2e8] text-slate-900" onClick={(e) => e.stopPropagation()}>
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-300 bg-[#efeadd] px-6 py-4">
+              <div className="flex items-center gap-3">
+                <img src={AVATAR_SRC} alt="Moroni Silva" className="h-11 w-11 rounded-full border border-[#163b66] object-cover object-top" />
+                <div>
+                  <h3 className="font-bold text-slate-950">{t.modalCvTitle}</h3>
+                  <p className="text-xs text-slate-700">{CONTACT_EMAIL} • {CONTACT_PHONE}</p>
+                </div>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                <button type="button" onClick={() => setCvTab("pdf")} className={`rounded-lg px-3 py-1.5 text-xs font-semibold ${cvTab === "pdf" ? "bg-[#163b66] text-white" : "bg-white text-slate-800"}`}>
+                  {t.tabPdf}
+                </button>
+                <button type="button" onClick={() => setCvTab("summary")} className={`rounded-lg px-3 py-1.5 text-xs font-semibold ${cvTab === "summary" ? "bg-[#163b66] text-white" : "bg-white text-slate-800"}`}>
+                  {t.tabSummary}
+                </button>
+                <a href={pdfSrc} target="_blank" rel="noreferrer" className="rounded-lg border border-slate-400 bg-white px-3 py-1.5 text-xs font-semibold text-slate-900">
+                  {t.openPdf}
+                </a>
+                <button type="button" onClick={() => setIsCvOpen(false)} className="rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white">
+                  {t.close}
+                </button>
+              </div>
+            </div>
+            <div className="flex-1 overflow-y-auto p-6">
+              {cvTab === "pdf" ? (
+                <div className="space-y-2">
+                  {pdfSrc !== FALLBACK_CV_PDF_SRC && (
+                    <button type="button" onClick={() => setPdfSrc(FALLBACK_CV_PDF_SRC)} className="text-xs underline text-slate-700">
+                      Usar respaldo /cv-moroni-silva.pdf
+                    </button>
+                  )}
+                  <div className="h-[62vh] overflow-hidden rounded-xl border border-slate-300 bg-white">
+                    <iframe src={pdfSrc} title="CV PDF" className="h-full w-full" />
+                  </div>
+                </div>
+              ) : (
+                <div className="space-y-4 text-sm text-slate-800">
+                  <p>{t.aboutIntro}</p>
+                  {t.experience.map((e) => (
+                    <div key={e.company + e.period} className="border-l-2 border-[#163b66] pl-3">
+                      <p className="font-bold text-slate-950">{e.role} — {e.company} ({e.period})</p>
+                      <p className="text-xs text-slate-700">{e.description}</p>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {activeProject && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4" onClick={() => setActiveProject(null)}>
+          <div className="w-full max-w-xl rounded-2xl border border-[#2d6194] bg-[#07111f] p-6" onClick={(e) => e.stopPropagation()}>
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <span className="text-xs text-sky-300">{activeProject.categoryLabel} • {activeProject.period}</span>
+                <h3 className="mt-1 text-2xl font-bold text-white">{activeProject.title}</h3>
+              </div>
+              <button type="button" onClick={() => setActiveProject(null)} className="rounded-lg border border-[#224973] px-2.5 py-1 text-xs text-slate-300">
+                {t.close}
+              </button>
+            </div>
+            <p className="mt-3 text-sm text-slate-300">{activeProject.summary}</p>
+            <p className="mt-3 rounded-xl border border-[#244e7a] bg-[#0c213a] p-3 text-xs text-sky-200">{activeProject.impact}</p>
+            <ul className="mt-4 space-y-1.5 text-sm text-slate-200">
+              {activeProject.highlights.map((h) => (
+                <li key={h}>• {h}</li>
+              ))}
+            </ul>
+            <div className="mt-5 flex justify-end border-t border-[#1a395c] pt-4">
+              <a href={activeProject.githubUrl} target="_blank" rel="noreferrer" className="rounded-lg border border-[#3b72a8] bg-[#163b66] px-4 py-2 text-xs font-semibold text-white">
+                {t.repoLink}
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

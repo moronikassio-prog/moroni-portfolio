@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
-import { Inter, Source_Serif_4 } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({
+const geistSans = Geist({
+  variable: "--font-geist-sans",
   subsets: ["latin"],
-  variable: "--font-inter",
 });
 
-const sourceSerif = Source_Serif_4({
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
   subsets: ["latin"],
-  variable: "--font-serif",
 });
 
 export const metadata: Metadata = {
@@ -17,14 +17,13 @@ export const metadata: Metadata = {
   description: "Portfolio, projects, embedded CV, and AI CV assistant.",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es" className={`scroll-smooth ${inter.variable} ${sourceSerif.variable}`}>
-      <body className="bg-[#050811] font-sans text-slate-100 antialiased">
+    <html
+      lang="es"
+      className={`${geistSans.variable} ${geistMono.variable} h-full scroll-smooth antialiased`}
+    >
+      <body className="flex min-h-full flex-col bg-[#050811] text-slate-100">
         {children}
       </body>
     </html>
