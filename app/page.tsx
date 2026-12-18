@@ -877,7 +877,7 @@ export default function PortfolioPage() {
 
       <main className="mx-auto max-w-6xl space-y-12 px-6 pt-24 pb-12">
         <section className="rounded-3xl border border-[#224973] bg-[#07111f]/95 p-7 sm:p-10">
-          <div className="grid items-center gap-8 lg:grid-cols-[1.35fr_0.65fr]">
+          <div className="grid items-center gap-8 lg:grid-cols-[1.3fr_0.7fr] lg:items-start">
             <div>
               <div className="inline-flex items-center gap-2 rounded-full border border-[#244e7a] bg-[#0c213a] px-3 py-1 text-xs text-sky-200">
                 <span className="h-2 w-2 rounded-full bg-sky-400" />
@@ -948,8 +948,9 @@ export default function PortfolioPage() {
               </div>
             </div>
 
-            <div className="flex justify-center">
-              <div className="h-52 w-52 overflow-hidden rounded-2xl border-2 border-[#2d6194] bg-[#0c213a]">
+            {/* lg:pt-[42px] alinea el borde superior de la foto con el título grande */}
+            <div className="flex justify-center lg:justify-start lg:pt-[42px]">
+              <div className="h-64 w-64 overflow-hidden rounded-2xl border-2 border-[#2d6194] bg-[#0c213a] lg:h-[260px] lg:w-[260px]">
                 <img src={AVATAR_SRC} alt="Moroni Silva" className="h-full w-full object-cover object-top" />
               </div>
             </div>
